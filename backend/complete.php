@@ -45,6 +45,7 @@ $lines[] = 'Name: ' . $form['name'];
 $lines[] = 'Phone: ' . $form['phone'];
 if ($form['email'] !== '')    $lines[] = 'Email: ' . $form['email'];
 $lines[] = 'Address: ' . $form['address'];
+if ($form['special_date'] !== '') $lines[] = $form['date_type'] . ': ' . $form['special_date'];
 if ($form['rasi'] !== '')     $lines[] = 'Rasi: ' . $form['rasi'];
 if ($form['star'] !== '')     $lines[] = 'Nakshatra: ' . $form['star'];
 if ($form['gotra'] !== '')    $lines[] = 'Gotra: ' . $form['gotra'];

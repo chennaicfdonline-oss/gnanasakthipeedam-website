@@ -59,7 +59,8 @@ function clean_form($f): array
 {
     $f = is_array($f) ? $f : [];
     $limits = ['name' => 120, 'phone' => 15, 'address' => 400, 'email' => 120,
-               'rasi' => 60, 'star' => 60, 'gotra' => 60, 'referrer' => 120];
+               'rasi' => 60, 'star' => 60, 'gotra' => 60, 'referrer' => 120,
+               'date_type' => 20, 'special_date' => 10];
     $out = [];
     foreach ($limits as $k => $max) {
         $v = trim((string) ($f[$k] ?? ''));
@@ -78,6 +79,10 @@ function validate_form($f): array
         json_out(['error' => 'Please fill name, phone (10 digits) and address.'], 422);
     }
     if ($form['email'] !== '' && !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) $form['email'] = '';
+    // Date of birth / wedding date: only a real YYYY-MM-DD date and one of the two labels are kept.
+    if (!in_array($form['date_type'], ['Date of birth', 'Wedding date'], true)) $form['date_type'] = 'Date of birth';
+    $dt = DateTime::createFromFormat('!Y-m-d', $form['special_date']);
+    $form['special_date'] = ($dt && $dt->format('Y-m-d') === $form['special_date']) ? $dt->format('d/m/Y') : '';
     return $form;
 }
 

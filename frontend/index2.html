@@ -71,6 +71,13 @@ background:radial-gradient(circle,#d8a65333 2px,transparent 3px) 0 0/46px 46px,l
 .langbtn:hover,.langbtn:focus-visible{background:var(--gold);color:var(--deep);transform:translateY(-4px);box-shadow:0 0 30px #d8a65388;outline:none}
 .langbtn:hover small,.langbtn:focus-visible small{color:var(--deep)}
 
+/* ---------- HERO MESSAGE: the client's welcome text on the first screen ---------- */
+.hero-msg{max-width:900px;margin:0 auto}
+.hero .hero-msg p{text-align:justify;text-align-last:center;hyphens:auto;font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.85;color:#f3e6cf;margin:0 auto 16px;max-width:none;text-shadow:0 2px 12px #000c}
+.hero-msg p.q{color:#f5d18c;font-style:italic;border-left:3px solid #d8a65399;border-right:3px solid #d8a65399;padding:8px 16px;border-radius:8px;background:#14070a80}
+@media(max-width:640px){.hero .hero-msg p{text-align:left;text-align-last:auto}}
+.hero-om{font-family:var(--head);font-size:clamp(24px,3vw,34px);color:var(--gold2);margin:8px 0 22px;text-shadow:0 4px 24px #000a}
+
 /* ---------- HEADER ---------- */
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s}
@@ -86,17 +93,18 @@ background:radial-gradient(circle,#d8a65333 2px,transparent 3px) 0 0/46px 46px,l
 .hdr .btn{min-height:40px;padding:8px 18px;font-size:13px}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;height:100vh;min-height:560px;display:grid;place-items:center;text-align:center;color:#fff4d9;overflow:hidden}
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:#fff4d9;overflow:hidden}
 .hero-bg{position:absolute;inset:-6%;background:url(assets/project.webp) center/cover;filter:blur(3px) saturate(1.1);animation:kenburns 26s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-3%)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14070ae6,#3a1216b3 45%,#14070af2)}
-.hero-c{position:relative;z-index:2;max-width:820px;padding:90px 20px 40px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14070aeb,#2a0d10e0 45%,#14070af5)}
+.hero-c{position:relative;z-index:2;max-width:940px;padding:96px 20px 90px}
 .hero-c>*{opacity:0}
 body.ready .hero-c>*{animation:fadeUp 1s both}
 body.ready .hero-c>:nth-child(2){animation-delay:.25s}
 body.ready .hero-c>:nth-child(3){animation-delay:.5s}
 body.ready .hero-c>:nth-child(4){animation-delay:.75s}
-.hero h1{font-size:clamp(32px,5.4vw,64px);color:var(--gold2);text-shadow:0 4px 30px #000a;margin:14px 0}
+body.ready .hero-c>:nth-child(5){animation-delay:1s}
+.hero h1{font-size:clamp(24px,3.4vw,40px);line-height:1.35;color:var(--gold2);text-shadow:0 4px 30px #000a;margin:14px 0}
 .hero p{font-size:clamp(15px,1.8vw,19px);color:#f3dcc6;max-width:680px;margin:0 auto 26px}
 .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#e9c98f;font-size:12px;text-align:center}
 .scroll i{display:block;width:24px;height:38px;margin:0 auto 6px;border:2px solid #e9c98f;border-radius:14px;position:relative}
@@ -104,6 +112,30 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
 @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
 
 /* ---------- WHY ---------- */
+.lingam{background:#fff;padding:90px 0;text-align:center;border-top:1px solid #eadfcd}
+.lingam h2{color:var(--wine);font-size:clamp(26px,3.6vw,42px);margin:6px 0 10px}
+.lingam .lead{max-width:760px;margin:0 auto 40px;font-size:clamp(16px,1.9vw,19px);color:#5a463f}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1020px;margin:0 auto}
+.fact{background:var(--cream);border:1px solid #eadfcd;border-radius:14px;padding:22px 16px}
+.fact .num{font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--wine);line-height:1.1}
+.fact .num small{font-size:.45em;font-weight:700;margin-left:4px}
+.fact b{display:block;margin-top:6px;color:#3d2c26}
+.fact span{display:block;font-size:14px;color:#7a655c;margin-top:4px}
+.fact.hl{background:var(--wine);border-color:var(--wine)}
+.fact.hl .num,.fact.hl b,.fact.hl span{color:#fff}
+.lingam .note{margin:28px auto 0;max-width:760px;color:#5a463f;font-size:15px}
+.tale{max-width:820px;margin:0 auto;text-align:left}
+.tale .kicker{text-align:center}
+.tale h2{text-align:center;line-height:1.35;margin:8px 0 34px}
+.tale h3{color:var(--wine);font-size:clamp(20px,2.4vw,26px);text-align:center;line-height:1.45;margin:52px 0 20px}
+.tale h3:before{content:"❖";display:block;color:var(--gold);font-size:18px;margin-bottom:8px}
+.tale p{font-size:clamp(16px,1.8vw,18px);line-height:1.95;color:#4a3832;margin:0 0 18px}
+.tale .quote{margin:46px auto 30px;padding:26px 22px;border-radius:16px;background:linear-gradient(135deg,var(--wine),#3a1216);text-align:center;box-shadow:0 14px 40px #5a1a1f33}
+.tale .quote p{color:#fff4d9;margin:8px 0;font-weight:600;font-size:clamp(16px,2vw,19px)}
+.tale .quote p:before{content:"✦ ";color:var(--gold)}
+.tale .hl{text-align:center;font-weight:700;color:var(--wine);font-size:clamp(18px,2.2vw,22px);border-top:1px solid #d8a65388;border-bottom:1px solid #d8a65388;padding:18px 6px;margin:30px 0}
+.tale .end{text-align:center;font-weight:700;color:var(--wine)}
+.tale .om{text-align:center;font-family:var(--head);font-size:clamp(26px,3.4vw,38px);color:var(--wine);margin:28px 0 0}
 .why{background:var(--cream);padding:96px 0;text-align:center}
 .why h2{color:var(--wine);font-size:clamp(26px,3.6vw,42px)}
 .why .lead{max-width:780px;margin:0 auto 46px;font-size:clamp(16px,1.9vw,19px);color:#5a463f}
@@ -129,6 +161,17 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
 .scene.on .frame img{transform:scale(1)}
 .frame.tall{width:min(30vw,58vh,400px);aspect-ratio:3/4;background:radial-gradient(circle at 50% 40%,#fffaf0,#e9d6b0)}
 .frame.tall img{object-fit:contain;mix-blend-mode:multiply;padding:16px}
+/* Poster-style frame for the Arunachala temple picture: title on top, red banner below (text kept as real text). */
+.frame.poster{width:min(30vw,52vh,380px);aspect-ratio:auto;display:flex;flex-direction:column;background:#14070a}
+.frame.poster .pimg{position:relative;overflow:hidden;line-height:0}
+.frame.poster .pimg img{display:block;width:100%;height:auto}
+.frame.poster .ptop{position:absolute;left:0;right:0;top:0;padding:14px 10px 46px;text-align:center;line-height:1.25;background:linear-gradient(180deg,#14070af0,#14070a99 55%,transparent)}
+.frame.poster .ptop b{display:block;font-family:var(--head);font-size:clamp(20px,2.3vw,30px);color:var(--gold2);text-shadow:0 2px 14px #000}
+.frame.poster .ptop span{display:block;font-weight:700;font-size:clamp(13px,1.3vw,16px);color:#fff4d9;margin-top:4px;text-shadow:0 2px 10px #000}
+.frame.poster .ptop i{display:block;font-style:normal;color:#ffcf7a;font-size:22px;margin-top:4px;text-shadow:0 0 18px #ffb84d}
+.frame.poster .pfoot{text-align:center;line-height:1.35;padding:12px 10px 14px;background:linear-gradient(180deg,#9b1c1c,#5a0f12);border-top:3px solid var(--gold)}
+.frame.poster .pfoot b{display:block;color:#ffd84a;font-size:clamp(18px,2vw,26px);font-family:var(--head)}
+.frame.poster .pfoot span{display:block;color:#fff;font-weight:700;font-size:clamp(14px,1.5vw,19px)}
 .frame.round{border-radius:50%;background:radial-gradient(circle,#5a1a1f,#14070a 70%);border-color:#d8a653}
 .frame.round img{object-fit:contain;padding:22%;border-radius:50%;animation:spin 60s linear infinite;filter:drop-shadow(0 0 30px #ffcf7a99)}
 .frame.round:before,.frame.round:after{content:"";position:absolute;border-radius:50%;border:2px dashed #d8a65377;inset:8%;animation:spin 30s linear infinite reverse;z-index:2}
@@ -164,8 +207,8 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
 .field.wide{grid-column:1/-1}
-.field input,.field textarea{border:1px solid #dbcdb9;background:#fffcf7;border-radius:8px;padding:11px;width:100%;font-weight:400;color:var(--ink);transition:border .2s,box-shadow .2s}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #d8a65333}
+.field input,.field textarea,.field select{border:1px solid #dbcdb9;background:#fffcf7;border-radius:8px;padding:11px;width:100%;font:inherit;font-weight:400;color:var(--ink);transition:border .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #d8a65333}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:18px 0}
 .consent input{margin-top:5px;accent-color:var(--wine)}
 .form .btn{width:100%;font-size:16px}
@@ -219,6 +262,9 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
  .frame{left:50%;right:auto;top:9vh;width:min(76vw,40vh);transform:translateX(-50%) scale(.94)}
  .scene.on .frame{transform:translateX(-50%) scale(1)}
  .frame.tall{width:min(50vw,30vh)}
+ .frame.poster{width:min(58vw,26vh)}
+ .frame.poster .ptop{padding:10px 6px 34px}.frame.poster .ptop b{font-size:17px}.frame.poster .ptop span{font-size:12px}.frame.poster .ptop i{font-size:16px}
+ .frame.poster .pfoot{padding:8px 6px 10px}.frame.poster .pfoot b{font-size:16px}.frame.poster .pfoot span{font-size:12.5px}
  .dots{left:auto;right:12px}
  .door:after{display:none}
  .chapter{align-items:flex-end;padding:0 14px 84px;min-height:110vh}
@@ -265,36 +311,29 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
     <div class="hero-bg"></div>
     <div class="hero-c">
       <div class="kicker" data-i="hero_kicker"></div>
-      <h1 data-i="hero_title"></h1>
-      <p data-i="hero_lead"></p>
+      <h1 id="heroTitle"></h1>
+      <div class="hero-msg" id="heroMsg"></div>
+      <div class="hero-om" id="heroOm"></div>
       <div><a class="btn" href="#why" data-i="hero_cta"></a></div>
     </div>
     <div class="scroll"><i></i><span data-i="scroll"></span></div>
   </section>
 
-  <!-- ============ WHY THIS WEBSITE ============ -->
+  <!-- ============ STORY TEXT: why kings built Siva temples (client's text, filled by renderWhy) ============ -->
   <section class="why" id="why">
     <div class="wrap">
-      <div class="kicker reveal" data-i="why_kicker"></div>
-      <h2 class="reveal" data-i="brand"></h2>
-      <p class="lead reveal" data-i="why_text"></p>
-      <div class="steps">
-        <div class="step reveal"><div class="ic">📖</div><b data-i="s1"></b></div>
-        <div class="step reveal"><div class="ic">📝</div><b data-i="s2"></b></div>
-        <div class="step reveal"><div class="ic">💳</div><b data-i="s3"></b></div>
-        <div class="step reveal"><div class="ic">💬</div><b data-i="s4"></b></div>
-      </div>
+      <article class="tale" id="whyStory"></article>
     </div>
   </section>
 
   <!-- ============ STORY: scroll-driven scenes ============ -->
   <section class="story" id="story">
     <div class="stage">
-      <div class="scene on" data-s="0"><div class="blur" style="background-image:url(assets/guru.webp)"></div><div class="shade"></div><div class="frame"><img src="assets/guru.webp" alt="Guru and Tiruvannamalai temple"></div></div>
+      <div class="scene on" data-s="0"><div class="blur" style="background-image:url(assets/arunachala-temple.webp)"></div><div class="shade"></div><div class="frame poster"><div class="pimg"><img src="assets/arunachala-temple.webp" alt="Arunachala hill and the Tiruvannamalai temple tower"><div class="ptop"><b>ஞான சக்தி பீடம்</b><span>திருவண்ணாமலை</span><i aria-hidden="true">ॐ</i></div></div><div class="pfoot"><b>குருவே சரணம்!</b><span>சிவமே தவம் தவமே சிவம்!</span></div></div></div>
       <div class="scene" data-s="1"><div class="blur" style="background-image:url(assets/project.webp)"></div><div class="shade"></div><div class="frame"><img src="assets/project.webp" alt="Kodi Lingam project concept: nine Shivalingams"></div></div>
       <div class="scene" data-s="2"><div class="blur" style="background-image:url(assets/project.webp)"></div><div class="shade"></div><div class="frame tall"><img src="assets/lingam.webp" alt="Shivalingam carved from a single stone"></div></div>
       <div class="scene" data-s="3"><div class="shade" style="background:radial-gradient(circle at 70% 50%,#6a2a1a,#14070a 70%)"></div><div class="lamps" id="lamps"></div><div class="frame round"><img src="assets/logo.webp" alt="Peedam emblem"></div></div>
-      <div class="scene" data-s="4"><div class="blur" style="background-image:url(assets/guru.webp)"></div><div class="shade"></div><div class="frame tall"><img src="assets/brochure.webp" alt="Registration brochure"></div></div>
+      <div class="scene" data-s="4"><div class="blur" style="background-image:url(assets/arunachala-temple.webp)"></div><div class="shade"></div><div class="frame tall"><img src="assets/brochure.webp" alt="Registration brochure"></div></div>
       <div class="dots" id="dots"><b class="on"></b><b></b><b></b><b></b><b></b></div>
     </div>
     <div class="chapters">
@@ -303,6 +342,23 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
       <article class="chapter" data-s="2"><div class="card"><div class="no">03</div><h2 data-i="c3t"></h2><p data-i="c3p"></p></div></article>
       <article class="chapter" data-s="3"><div class="card"><div class="no">04</div><h2 data-i="c4t"></h2><p data-i="c4p"></p></div></article>
       <article class="chapter" data-s="4"><div class="card"><div class="no">05</div><h2 data-i="c5t"></h2><p data-i="c5p"></p><a class="btn" href="#register" data-i="cta_register"></a></div></article>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT THE LINGAM: project details (text only) ============ -->
+  <section class="lingam" id="lingam">
+    <div class="wrap">
+      <div class="kicker reveal" data-i="lg_kicker"></div>
+      <h2 class="reveal" data-i="lg_title"></h2>
+      <p class="lead reveal" data-i="lg_lead"></p>
+      <div class="facts">
+        <div class="fact hl reveal"><div class="num">68<small data-i="lg_ft"></small></div><b data-i="lg_total"></b><span data-i="lg_total_s"></span></div>
+        <div class="fact reveal"><div class="num">48<small data-i="lg_ft"></small></div><b data-i="lg_bana"></b><span data-i="lg_bana_s"></span></div>
+        <div class="fact reveal"><div class="num">20<small data-i="lg_ft"></small></div><b data-i="lg_peedam"></b><span data-i="lg_peedam_s"></span></div>
+        <div class="fact reveal"><div class="num">20<small data-i="lg_ft"></small></div><b data-i="lg_circ"></b><span data-i="lg_circ_s"></span></div>
+        <div class="fact reveal"><div class="num">₹6,500</div><b data-i="lg_reg"></b><span data-i="lg_reg_s"></span></div>
+      </div>
+      <p class="note reveal" data-i="lg_yt"></p>
     </div>
   </section>
 
@@ -324,6 +380,8 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
             <label class="field"><span><span data-i="f_phone"></span> *</span><input name="phone" id="phone" type="tel" required maxlength="15" autocomplete="tel" inputmode="tel"></label>
             <label class="field wide"><span><span data-i="f_address"></span> *</span><textarea name="address" rows="3" required maxlength="400"></textarea></label>
             <label class="field"><span data-i="f_email"></span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+            <label class="field"><span data-i="f_dtype"></span><select name="date_type"><option value="Date of birth" data-i="opt_dob"></option><option value="Wedding date" data-i="opt_wed"></option></select></label>
+            <label class="field"><span data-i="f_date"></span><input name="special_date" id="specialDate" type="date"></label>
             <label class="field"><span data-i="f_rasi"></span><input name="rasi" maxlength="60"></label>
             <label class="field"><span data-i="f_star"></span><input name="star" maxlength="60"></label>
             <label class="field"><span data-i="f_gotra"></span><input name="gotra" maxlength="60"></label>
@@ -341,7 +399,7 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
   <section class="contact" id="contact">
     <div class="wrap">
       <div><h3 data-i="nav_contact"></h3><p data-i="addr"></p><p>Our People Hindu Spiritual Trust · Reg. No. 227/2019</p></div>
-      <div><h3>WhatsApp</h3><p><a href="https://wa.me/919940244981" target="_blank" rel="noopener">+91 99402 44981</a><br><span data-i="phone"></span>: <a href="tel:+914428190609">044-28190609</a><br>gnanasakthipeedam.in</p></div>
+      <div><h3>WhatsApp</h3><p><a href="https://wa.me/919940244981" target="_blank" rel="noopener">+91 99402 44981</a><br><span data-i="phone"></span>: <a href="tel:+914428190609">044-28190609</a><br>GPay: 99402 44981<br>gnanasakthipeedam.in</p></div>
     </div>
   </section>
 </main>
@@ -379,24 +437,17 @@ const T = {
  place:{ta:"திருவண்ணாமலை",en:"Tiruvannamalai",kn:"ತಿರುವಣ್ಣಾಮಲೈ",te:"తిరువణ్ణామలై",hi:"तिरुवन्नामलै"},
  choose:{ta:"உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",en:"Choose your language",kn:"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",te:"మీ భాషను ఎంచుకోండి",hi:"अपनी भाषा चुनें"},
  hero_kicker:{ta:"ஓம் நமசிவாய • திருவண்ணாமலை",en:"Om Namah Shivaya • Tiruvannamalai",kn:"ಓಂ ನಮಃ ಶಿವಾಯ • ತಿರುವಣ್ಣಾಮಲೈ",te:"ఓం నమః శివాయ • తిరువణ్ణామలై",hi:"ॐ नमः शिवाय • तिरुवन्नामलै"},
- hero_title:{ta:"கோடிலிங்கத் திருப்பணியில் இணைவீர்!",en:"Join the sacred Kodi Lingam Thiruppani",kn:"ಕೋಟಿ ಲಿಂಗ ತಿರುಪ್ಪಣಿಯಲ್ಲಿ ಭಾಗಿಯಾಗಿ!",te:"కోటి లింగ తిరుప్పణిలో భాగస్వాములు కండి!",hi:"कोटि लिंग तिरुप्पणि में सहभागी बनें!"},
- hero_lead:{ta:"ஒரு சிவலிங்கம் அமைப்பது என்பது ஒரு கல்லை உருவாக்குவது அல்ல! நூற்றாண்டுகள் கடந்தும் சிவபக்தி வாழ, உங்கள் பெயரில் ஒரு நிரந்தர சிவத்தொண்டு செய்வதாகும்!",en:"Creating a Shivalingam is not just carving a stone. It is a lasting act of devotion in your name, so that Shiva bhakti lives on for centuries.",kn:"ಶಿವಲಿಂಗವನ್ನು ಸ್ಥಾಪಿಸುವುದು ಕೇವಲ ಕಲ್ಲನ್ನು ಕೆತ್ತುವುದಲ್ಲ! ಶತಮಾನಗಳವರೆಗೆ ಶಿವಭಕ್ತಿ ಬೆಳಗಲು, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಮಾಡುವ ಶಾಶ್ವತ ಶಿವಸೇವೆ ಇದು!",te:"శివలింగాన్ని ప్రతిష్ఠించడం అంటే కేవలం రాయిని చెక్కడం కాదు! శతాబ్దాల పాటు శివభక్తి వెలగడానికి, మీ పేరు మీద చేసే శాశ్వత శివసేవ ఇది!",hi:"शिवलिंग स्थापित करना केवल पत्थर तराशना नहीं है! सदियों तक शिव भक्ति जीवित रहे, इसके लिए यह आपके नाम पर की गई एक स्थायी शिव सेवा है!"},
  hero_cta:{ta:"கதையைப் பாருங்கள்",en:"Watch the story",kn:"ಕಥೆಯನ್ನು ನೋಡಿ",te:"కథను చూడండి",hi:"कहानी देखें"},
  scroll:{ta:"கீழே நகர்த்துங்கள்",en:"Scroll down",kn:"ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ",te:"కిందకు స్క్రోల్ చేయండి",hi:"नीचे स्क्रॉल करें"},
  nav_story:{ta:"கதை",en:"The story",kn:"ಕಥೆ",te:"కథ",hi:"कहानी"},
  nav_register:{ta:"பதிவு",en:"Registration",kn:"ನೋಂದಣಿ",te:"నమోదు",hi:"पंजीकरण"},
  nav_contact:{ta:"தொடர்பு",en:"Contact",kn:"ಸಂಪರ್ಕ",te:"సంప్రదించండి",hi:"संपर्क"},
- why_kicker:{ta:"இந்த இணையதளம் ஏன்?",en:"Why this website?",kn:"ಈ ವೆಬ್‌ಸೈಟ್ ಏಕೆ?",te:"ఈ వెబ్‌సైట్ ఎందుకు?",hi:"यह वेबसाइट क्यों?"},
- why_text:{ta:"உலகின் எந்த மூலையில் இருந்தாலும், திருவண்ணாமலை ஞான சக்தி பீடத்தின் கோடிலிங்கத் திருப்பணியைப் பற்றி அறிந்து, உங்கள் பெயரில் ஒரு தியானலிங்கத்தை எளிதாகப் பதிவு செய்ய இந்த இணையதளம் உதவுகிறது.",en:"Wherever you are in the world, this website helps you learn about the Kodi Lingam Thiruppani of Gnana Sakthi Peedam, Tiruvannamalai, and easily register a Dhyanalingam in your own name.",kn:"ಜಗತ್ತಿನ ಯಾವುದೇ ಮೂಲೆಯಲ್ಲಿದ್ದರೂ, ತಿರುವಣ್ಣಾಮಲೈ ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠದ ಕೋಟಿ ಲಿಂಗ ತಿರುಪ್ಪಣಿಯ ಬಗ್ಗೆ ತಿಳಿದುಕೊಂಡು, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಒಂದು ಧ್ಯಾನಲಿಂಗವನ್ನು ಸುಲಭವಾಗಿ ನೋಂದಾಯಿಸಲು ಈ ವೆಬ್‌ಸೈಟ್ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",te:"ప్రపంచంలో ఎక్కడ ఉన్నా, తిరువణ్ణామలై జ్ఞాన శక్తి పీఠం కోటి లింగ తిరుప్పణి గురించి తెలుసుకుని, మీ పేరు మీద ఒక ధ్యానలింగాన్ని సులభంగా నమోదు చేసుకోవడానికి ఈ వెబ్‌సైట్ సహాయపడుతుంది.",hi:"दुनिया में कहीं भी रहकर, तिरुवन्नामलै ज्ञान शक्ति पीठ की कोटि लिंग तिरुप्पणि के बारे में जानने और अपने नाम पर एक ध्यानलिंग आसानी से पंजीकृत करने में यह वेबसाइट आपकी मदद करती है."},
- s1:{ta:"கதையை அறியுங்கள்",en:"Know the story",kn:"ಕಥೆಯನ್ನು ತಿಳಿಯಿರಿ",te:"కథ తెలుసుకోండి",hi:"कहानी जानें"},
- s2:{ta:"படிவத்தை நிரப்புங்கள்",en:"Fill the form",kn:"ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ",te:"ఫారం నింపండి",hi:"फ़ॉर्म भरें"},
- s3:{ta:"ஆன்லைனில் செலுத்துங்கள்",en:"Pay online",kn:"ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ",te:"ఆన్‌లైన్‌లో చెల్లించండి",hi:"ऑनलाइन भुगतान करें"},
  s4:{ta:"WhatsApp-இல் உறுதிப்படுத்தல்",en:"Confirmation on WhatsApp",kn:"WhatsApp ನಲ್ಲಿ ದೃಢೀಕರಣ",te:"WhatsApp లో నిర్ధారణ",hi:"WhatsApp पर पुष्टि"},
  c1t:{ta:"அருணாசலத்தின் புனித மண்",en:"The holy land of Arunachala",kn:"ಅರುಣಾಚಲದ ಪವಿತ್ರ ನೆಲ",te:"అరుణాచల పుణ్యభూమి",hi:"अरुणाचल की पावन भूमि"},
  c1p:{ta:"அருணாசலேஸ்வரராக சிவபெருமான் அக்னி வடிவில் அருள்புரியும் திருவண்ணாமலையில், சிவபக்தியையும் ஆன்மிகச் சேவையையும் வளர்க்க ஞான சக்தி பீடம் உருவானது.",en:"In Tiruvannamalai, where Lord Shiva is worshipped as Arunachaleswara in the form of fire, Gnana Sakthi Peedam was formed to nurture Shiva devotion and spiritual service.",kn:"ಶಿವನು ಅರುಣಾಚಲೇಶ್ವರನಾಗಿ ಅಗ್ನಿ ರೂಪದಲ್ಲಿ ಪೂಜಿಸಲ್ಪಡುವ ತಿರುವಣ್ಣಾಮಲೈಯಲ್ಲಿ, ಶಿವಭಕ್ತಿ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಸೇವೆಯನ್ನು ಬೆಳೆಸಲು ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ ಸ್ಥಾಪನೆಯಾಯಿತು.",te:"శివుడు అరుణాచలేశ్వరుడిగా అగ్ని రూపంలో పూజించబడే తిరువణ్ణామలైలో, శివభక్తిని మరియు ఆధ్యాత్మిక సేవను పెంపొందించడానికి జ్ఞాన శక్తి పీఠం ఏర్పడింది.",hi:"तिरुवन्नामलै में, जहाँ भगवान शिव अरुणाचलेश्वर के रूप में अग्नि स्वरूप में पूजे जाते हैं, शिव भक्ति और आध्यात्मिक सेवा को बढ़ाने के लिए ज्ञान शक्ति पीठ की स्थापना हुई."},
  c2t:{ta:"கனவு: கோடிலிங்கத் திருப்பணி",en:"The vision: Kodi Lingam Thiruppani",kn:"ಕನಸು: ಕೋಟಿ ಲಿಂಗ ತಿರುಪ್ಪಣಿ",te:"సంకల్పం: కోటి లింగ తిరుప్పణి",hi:"संकल्प: कोटि लिंग तिरुप्पणि"},
  c2p:{ta:"அஷ்டலிங்கம், நவலிங்கம், கோடிலிங்கம் என சிவனைத் தரிசிக்கும் வகையில், 3 × 3 அமைப்பில் ஒன்பது பெரும் சிவலிங்கங்களுடன் ஓர் ஆலயம் திட்டமிடப்பட்டுள்ளது.",en:"A temple is planned where devotees can worship Shiva as Ashtalingam, Navalingam and Kodi Lingam, with nine great Shivalingams in a 3 × 3 arrangement.",kn:"ಅಷ್ಟಲಿಂಗ, ನವಲಿಂಗ ಮತ್ತು ಕೋಟಿ ಲಿಂಗ ರೂಪಗಳಲ್ಲಿ ಶಿವನನ್ನು ದರ್ಶಿಸಲು, 3 × 3 ವಿನ್ಯಾಸದಲ್ಲಿ ಒಂಬತ್ತು ಬೃಹತ್ ಶಿವಲಿಂಗಗಳೊಂದಿಗೆ ಒಂದು ದೇವಾಲಯವನ್ನು ಯೋಜಿಸಲಾಗಿದೆ.",te:"అష్టలింగం, నవలింగం, కోటి లింగం రూపాల్లో శివుడిని దర్శించుకునేలా, 3 × 3 అమరికలో తొమ్మిది మహా శివలింగాలతో ఒక ఆలయం ప్రణాళిక చేయబడింది.",hi:"अष्टलिंग, नवलिंग और कोटि लिंग के रूप में शिव दर्शन के लिए, 3 × 3 व्यवस्था में नौ विशाल शिवलिंगों के साथ एक मंदिर की योजना बनाई गई है."},
- c3t:{ta:"ஒரே கல், ஒரு லிங்கம்",en:"One stone, one lingam",kn:"ಒಂದೇ ಕಲ್ಲು, ಒಂದು ಲಿಂಗ",te:"ఒకే రాయి, ఒక లింగం",hi:"एक पत्थर, एक लिंग"},
+ c3t:{ta:"11,11,111 லிங்கம் ஒரே கல்லில்",en:"11,11,111 Lingams in one stone",kn:"ಒಂದೇ ಕಲ್ಲಿನಲ್ಲಿ 11,11,111 ಲಿಂಗಗಳು",te:"ఒకే రాతిలో 11,11,111 లింగాలు",hi:"एक ही पत्थर में 11,11,111 लिंग"},
  c3p:{ta:"ஒவ்வொரு சிவலிங்கமும் ஒரே கல்லில் வடிக்கத் திட்டமிடப்பட்டுள்ளது. பதிவு செய்யப்பட்ட லிங்கங்களுக்கு தினசரி பூஜைகள் நடைபெறும்.",en:"Each Shivalingam is planned to be carved from a single stone. Registered lingams will receive daily pujas.",kn:"ಪ್ರತಿಯೊಂದು ಶಿವಲಿಂಗವನ್ನು ಒಂದೇ ಕಲ್ಲಿನಿಂದ ಕೆತ್ತಲು ಯೋಜಿಸಲಾಗಿದೆ. ನೋಂದಾಯಿತ ಲಿಂಗಗಳಿಗೆ ಪ್ರತಿದಿನ ಪೂಜೆ ನಡೆಯುತ್ತದೆ.",te:"ప్రతి శివలింగాన్ని ఒకే రాతితో చెక్కడానికి ప్రణాళిక చేయబడింది. నమోదు చేసిన లింగాలకు ప్రతిరోజూ పూజలు జరుగుతాయి.",hi:"हर शिवलिंग को एक ही पत्थर से तराशने की योजना है. पंजीकृत लिंगों की प्रतिदिन पूजा होगी."},
  c4t:{ta:"அனைவருக்கும் திறந்த கருவறை",en:"A sanctum open to all",kn:"ಎಲ್ಲರಿಗೂ ತೆರೆದ ಗರ್ಭಗುಡಿ",te:"అందరికీ తెరిచిన గర్భగుడి",hi:"सबके लिए खुला गर्भगृह"},
  c4p:{ta:"உண்டியலும் தரிசனக் கட்டணமும் இல்லாமல், அனைவரும் கருவறைக்குள் வந்து சிவனைத் தரிசிக்கலாம்.",en:"Without a hundi or a darshan fee, everyone can enter the sanctum and have darshan of Lord Shiva.",kn:"ಹುಂಡಿ ಅಥವಾ ದರ್ಶನ ಶುಲ್ಕ ಇಲ್ಲದೆ, ಎಲ್ಲರೂ ಗರ್ಭಗುಡಿಯೊಳಗೆ ಬಂದು ಶಿವನ ದರ್ಶನ ಪಡೆಯಬಹುದು.",te:"హుండీ లేదా దర్శన రుసుము లేకుండా, అందరూ గర్భగుడిలోకి వచ్చి శివుడిని దర్శించుకోవచ్చు.",hi:"बिना हुंडी और बिना दर्शन शुल्क के, हर कोई गर्भगृह में आकर भगवान शिव के दर्शन कर सकता है."},
@@ -413,6 +464,25 @@ const T = {
  f_phone:{ta:"தொடர்பு எண்",en:"Phone number",kn:"ದೂರವಾಣಿ ಸಂಖ್ಯೆ",te:"ఫోన్ నంబర్",hi:"फ़ोन नंबर"},
  f_address:{ta:"முகவரி",en:"Address",kn:"ವಿಳಾಸ",te:"చిరునామా",hi:"पता"},
  f_email:{ta:"மெயில் ஐடி",en:"Email",kn:"ಇಮೇಲ್",te:"ఈమెయిల్",hi:"ईमेल"},
+ lg_kicker:{ta:"ஞான சக்தி பீடம் · நமது மக்கள் இந்து சமய அறக்கட்டளை",en:"Gnana Sakthi Peedam · Our People Hindu Spiritual Trust",kn:"ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ · Our People Hindu Spiritual Trust",te:"జ్ఞాన శక్తి పీఠం · Our People Hindu Spiritual Trust",hi:"ज्ञान शक्ति पीठम · Our People Hindu Spiritual Trust"},
+ lg_title:{ta:"கோடி தியான லிங்கம் – 68 அடி உயர லிங்கம்",en:"Koti Dhyana Lingam – a 68-foot Lingam",kn:"ಕೋಟಿ ಧ್ಯಾನ ಲಿಂಗ – 68 ಅಡಿ ಎತ್ತರದ ಲಿಂಗ",te:"కోటి ధ్యాన లింగం – 68 అడుగుల లింగం",hi:"कोटि ध्यान लिंगम – 68 फ़ुट ऊँचा लिंगम"},
+ lg_lead:{ta:"உலக நன்மைக்காக திருவண்ணாமலை கிரிவலப் பாதையில் உருவாகும் தியான லிங்கம்.",en:"A meditation Lingam rising for the welfare of the world, on the Girivalam path in Tiruvannamalai.",kn:"ಲೋಕ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ತಿರುವಣ್ಣಾಮಲೈ ಗಿರಿವಲಂ ಮಾರ್ಗದಲ್ಲಿ ನಿರ್ಮಾಣವಾಗುತ್ತಿರುವ ಧ್ಯಾನ ಲಿಂಗ.",te:"లోక కళ్యాణం కోసం తిరువణ్ణామలై గిరివలం మార్గంలో రూపుదిద్దుకుంటున్న ధ్యాన లింగం.",hi:"विश्व कल्याण के लिए तिरुवण्णामलै के गिरिवलम पथ पर बन रहा ध्यान लिंगम।"},
+ lg_ft:{ta:"அடி",en:"ft",kn:"ಅಡಿ",te:"అడుగులు",hi:"फ़ुट"},
+ lg_total:{ta:"மொத்த உயரம்",en:"Total height",kn:"ಒಟ್ಟು ಎತ್ತರ",te:"మొత్తం ఎత్తు",hi:"कुल ऊँचाई"},
+ lg_total_s:{ta:"பீடம் 20 அடி + பாண லிங்கம் 48 அடி",en:"Peedam 20 ft + Bana Lingam 48 ft",kn:"ಪೀಠ 20 ಅಡಿ + ಬಾಣ ಲಿಂಗ 48 ಅಡಿ",te:"పీఠం 20 అడుగులు + బాణ లింగం 48 అడుగులు",hi:"पीठम 20 फ़ुट + बाण लिंगम 48 फ़ुट"},
+ lg_bana:{ta:"பாண லிங்கம்",en:"Bana Lingam",kn:"ಬಾಣ ಲಿಂಗ",te:"బాణ లింగం",hi:"बाण लिंगम"},
+ lg_bana_s:{ta:"பீடத்தின் மேல் 48 அடி உயரம்",en:"48 ft tall, above the Peedam",kn:"ಪೀಠದ ಮೇಲೆ 48 ಅಡಿ ಎತ್ತರ",te:"పీఠంపై 48 అడుగుల ఎత్తు",hi:"पीठम के ऊपर 48 फ़ुट ऊँचा"},
+ lg_peedam:{ta:"பீடம்",en:"Peedam (base)",kn:"ಪೀಠ",te:"పీఠం",hi:"पीठम (आधार)"},
+ lg_peedam_s:{ta:"20 அடி உயரம் · 20 × 20 அடி",en:"20 ft high · 20 × 20 ft",kn:"20 ಅಡಿ ಎತ್ತರ · 20 × 20 ಅಡಿ",te:"20 అడుగుల ఎత్తు · 20 × 20 అడుగులు",hi:"20 फ़ुट ऊँचा · 20 × 20 फ़ुट"},
+ lg_circ:{ta:"சுற்றளவு",en:"Circumference",kn:"ಸುತ್ತಳತೆ",te:"చుట్టుకొలత",hi:"परिधि"},
+ lg_circ_s:{ta:"லிங்கத்தின் சுற்றளவு",en:"Around the Lingam",kn:"ಲಿಂಗದ ಸುತ್ತಳತೆ",te:"లింగం చుట్టుకొలత",hi:"लिंगम की परिधि"},
+ lg_reg:{ta:"லிங்கப் பதிவு",en:"Lingam registration",kn:"ಲಿಂಗ ನೋಂದಣಿ",te:"లింగ నమోదు",hi:"लिंगम पंजीकरण"},
+ lg_reg_s:{ta:"ஒரு லிங்கத்திற்கு",en:"Per Lingam",kn:"ಒಂದು ಲಿಂಗಕ್ಕೆ",te:"ఒక్కో లింగానికి",hi:"प्रति लिंगम"},
+ lg_yt:{ta:"மேலும் விவரங்களுக்கு ஞான சக்தி பீடம் YouTube சேனலைப் பாருங்கள்.",en:"For more details, watch the Gnana Sakthi Peedam YouTube channel.",kn:"ಹೆಚ್ಚಿನ ವಿವರಗಳಿಗೆ ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ YouTube ಚಾನೆಲ್ ನೋಡಿ.",te:"మరిన్ని వివరాల కోసం జ్ఞాన శక్తి పీఠం YouTube ఛానెల్ చూడండి.",hi:"अधिक जानकारी के लिए ज्ञान शक्ति पीठम का YouTube चैनल देखें।"},
+ f_dtype:{ta:"தேதி வகை",en:"Date type",kn:"ದಿನಾಂಕದ ವಿಧ",te:"తేదీ రకం",hi:"तारीख़ का प्रकार"},
+ opt_dob:{ta:"பிறந்த தேதி",en:"Date of birth",kn:"ಜನ್ಮ ದಿನಾಂಕ",te:"పుట్టిన తేదీ",hi:"जन्म तिथि"},
+ opt_wed:{ta:"திருமண தேதி",en:"Wedding date",kn:"ವಿವಾಹ ದಿನಾಂಕ",te:"వివాహ తేదీ",hi:"विवाह तिथि"},
+ f_date:{ta:"தேதி",en:"Date",kn:"ದಿನಾಂಕ",te:"తేదీ",hi:"तारीख़"},
  f_rasi:{ta:"ராசி",en:"Rasi",kn:"ರಾಶಿ",te:"రాశి",hi:"राशि"},
  f_star:{ta:"நட்சத்திரம்",en:"Nakshatra",kn:"ನಕ್ಷತ್ರ",te:"నక్షత్రం",hi:"नक्षत्र"},
  f_gotra:{ta:"கோத்திரம்",en:"Gotra",kn:"ಗೋತ್ರ",te:"గోత్రం",hi:"गोत्र"},
@@ -456,6 +526,8 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
   $('#langSel').value = l;
+  renderHero(l);
+  renderWhy(l);
   try{ localStorage.setItem('gsp_lang', l); }catch(e){}
 }
 
@@ -487,6 +559,148 @@ const cycle = setInterval(() => {
   setTimeout(() => { ci = (ci + 1) % LANGS.length; chooseEl.textContent = T.choose[LANGS[ci][0]]; chooseEl.classList.remove('fade'); }, 350);
 }, 1800);
 
+/* ---------- Entrance message (client's text; Tamil is the original) ---------- */
+const MSG = {
+ ta:{title:"இறைவனின் திருவருளால் தொடங்கும் ஓர் உன்னத ஆன்மீகப் பணி!", om:"ஓம் நமசிவாய!", btn:"உள்ளே செல்லுங்கள் →", q:3, p:[
+  "ஆன்மீகப் பணி என்பது சாதாரணமான ஒரு செயல் அல்ல. அதை அனைவராலும் நினைத்த மாத்திரத்தில் தொடங்கி வெற்றிகரமாக நிறைவேற்றிவிட முடியாது. ஒருவரிடம் பொருளாதார வசதியும், மனித வளமும், செய்ய வேண்டும் என்ற விருப்பமும் இருந்தாலும், இறைவனின் திருவருளும் உத்தரவும் இல்லாமல் இத்தகைய மகத்தான பணியை முழுமையாக நிறைவேற்றுவது எளிதானதல்ல.",
+  "ஒரு தனிமனிதனாக இருந்தாலும் சரி, ஓர் அறக்கட்டளையாக இருந்தாலும் சரி, இறைவன் அருளும் வாய்ப்பும் வழிகாட்டுதலும் கிடைக்கும்போதுதான் இத்தகைய புனிதமான திருப்பணியைத் தொடங்கவும், அதை வெற்றிகரமாக நிறைவேற்றவும் முடியும் என்பது எங்களுடைய ஆழ்ந்த நம்பிக்கை.",
+  "அத்தகைய இறையருளையும் உத்தரவையும் அடிப்படையாகக் கொண்டே இந்தக் கோடிலிங்கத் திருக்கோயில் அமைக்கும் மகத்தான திருப்பணியைத் தொடங்கியுள்ளோம்.",
+  "இந்தப் பணி ஏன் தொடங்கப்பட்டது? கோடிலிங்கத் திருக்கோயில் அமைப்பதன் ஆன்மீக நோக்கம் என்ன? இதில் பொதுமக்கள் பங்கேற்பதால் கிடைக்கும் இறைத்தொண்டு என்ன? ஒவ்வொருவரும் தங்களால் இயன்ற பங்களிப்பை எவ்வாறு வழங்கலாம்?",
+  "இந்தக் கேள்விகளுக்கான ஆன்மீக விளக்கங்களையும், இந்தத் திருப்பணியின் உண்மையான நோக்கத்தையும் தெரிந்துகொள்ள வாருங்கள்.",
+  "இந்தப் புனிதப் பணியின் பின்னணியையும், அதன் ஆன்மீக மகத்துவத்தையும் தொடர்ந்து அறிந்துகொள்வோம்."]},
+ en:{title:"A sacred spiritual mission that begins by the grace of God!", om:"Om Namah Shivaya!", btn:"Enter →", q:3, p:[
+  "Spiritual service is no ordinary task. Not everyone can begin it on a mere wish and carry it through to success. Even with wealth, people and the will to do it, such a great mission is not easy to complete without the grace and command of God.",
+  "Whether one is an individual or a trust, it is our deep belief that only when God grants the opportunity and guidance can such a holy service be started and fulfilled.",
+  "It is on that divine grace and command that we have begun the great mission of building this Kotilinga temple.",
+  "Why was this mission started? What is the spiritual purpose of building the Kotilinga temple? What divine service do people receive by taking part? How can each person offer what they can?",
+  "Come and learn the spiritual answers to these questions and the true purpose of this sacred service.",
+  "Let us go on to discover the background of this holy mission and its spiritual greatness."]},
+ kn:{title:"ದೇವರ ಕೃಪೆಯಿಂದ ಆರಂಭವಾಗುವ ಒಂದು ಮಹಾನ್ ಆಧ್ಯಾತ್ಮಿಕ ಕಾರ್ಯ!", om:"ಓಂ ನಮಃ ಶಿವಾಯ!", btn:"ಒಳಗೆ ಬನ್ನಿ →", q:3, p:[
+  "ಆಧ್ಯಾತ್ಮಿಕ ಕಾರ್ಯ ಸಾಮಾನ್ಯ ಕೆಲಸವಲ್ಲ. ಎಲ್ಲರೂ ಅಂದುಕೊಂಡ ತಕ್ಷಣ ಅದನ್ನು ಆರಂಭಿಸಿ ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹಣ, ಜನಬಲ ಮತ್ತು ಮಾಡುವ ಇಚ್ಛೆ ಇದ್ದರೂ, ದೇವರ ಕೃಪೆ ಮತ್ತು ಆಜ್ಞೆ ಇಲ್ಲದೆ ಇಂತಹ ಮಹತ್ಕಾರ್ಯವನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದು ಸುಲಭವಲ್ಲ.",
+  "ಒಬ್ಬ ವ್ಯಕ್ತಿಯಾಗಲಿ ಅಥವಾ ಒಂದು ಟ್ರಸ್ಟ್ ಆಗಲಿ, ದೇವರು ಅವಕಾಶ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ನೀಡಿದಾಗ ಮಾತ್ರ ಇಂತಹ ಪವಿತ್ರ ಕಾರ್ಯವನ್ನು ಆರಂಭಿಸಿ ಯಶಸ್ವಿಯಾಗಿ ನೆರವೇರಿಸಲು ಸಾಧ್ಯ ಎಂಬುದು ನಮ್ಮ ಆಳವಾದ ನಂಬಿಕೆ.",
+  "ಅದೇ ದೈವಕೃಪೆ ಮತ್ತು ಆಜ್ಞೆಯ ಆಧಾರದ ಮೇಲೆ ಈ ಕೋಟಿಲಿಂಗ ದೇವಾಲಯ ನಿರ್ಮಾಣದ ಮಹಾನ್ ಕಾರ್ಯವನ್ನು ನಾವು ಆರಂಭಿಸಿದ್ದೇವೆ.",
+  "ಈ ಕಾರ್ಯ ಏಕೆ ಆರಂಭವಾಯಿತು? ಕೋಟಿಲಿಂಗ ದೇವಾಲಯ ನಿರ್ಮಾಣದ ಆಧ್ಯಾತ್ಮಿಕ ಉದ್ದೇಶವೇನು? ಇದರಲ್ಲಿ ಭಾಗವಹಿಸುವುದರಿಂದ ಜನರಿಗೆ ಸಿಗುವ ದೈವಸೇವೆ ಏನು? ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮಿಂದ ಸಾಧ್ಯವಾದ ಕೊಡುಗೆಯನ್ನು ಹೇಗೆ ನೀಡಬಹುದು?",
+  "ಈ ಪ್ರಶ್ನೆಗಳ ಆಧ್ಯಾತ್ಮಿಕ ಉತ್ತರಗಳನ್ನು ಮತ್ತು ಈ ಸೇವೆಯ ನಿಜವಾದ ಉದ್ದೇಶವನ್ನು ತಿಳಿಯಲು ಬನ್ನಿ.",
+  "ಈ ಪವಿತ್ರ ಕಾರ್ಯದ ಹಿನ್ನೆಲೆಯನ್ನು ಮತ್ತು ಅದರ ಆಧ್ಯಾತ್ಮಿಕ ಮಹತ್ವವನ್ನು ಮುಂದೆ ತಿಳಿಯೋಣ."]},
+ te:{title:"దైవ కృపతో ప్రారంభమయ్యే ఒక మహోన్నత ఆధ్యాత్మిక కార్యం!", om:"ఓం నమః శివాయ!", btn:"లోపలికి రండి →", q:3, p:[
+  "ఆధ్యాత్మిక కార్యం సాధారణమైన పని కాదు. అందరూ అనుకున్న వెంటనే దాన్ని ప్రారంభించి విజయవంతంగా పూర్తి చేయలేరు. ధనం, మానవ వనరులు, చేయాలనే కోరిక ఉన్నా, దైవ కృప మరియు ఆజ్ఞ లేకుండా ఇలాంటి మహత్తర కార్యాన్ని పూర్తి చేయడం సులభం కాదు.",
+  "ఒక వ్యక్తి అయినా, ఒక ట్రస్ట్ అయినా, దేవుడు అవకాశం మరియు మార్గదర్శనం ఇచ్చినప్పుడే ఇలాంటి పవిత్ర కార్యాన్ని ప్రారంభించి విజయవంతంగా నెరవేర్చగలమని మా ప్రగాఢ విశ్వాసం.",
+  "అదే దైవ కృప మరియు ఆజ్ఞ ఆధారంగా ఈ కోటిలింగ ఆలయ నిర్మాణ మహత్కార్యాన్ని మేము ప్రారంభించాము.",
+  "ఈ కార్యం ఎందుకు ప్రారంభించబడింది? కోటిలింగ ఆలయ నిర్మాణం యొక్క ఆధ్యాత్మిక ఉద్దేశం ఏమిటి? ఇందులో పాల్గొనడం ద్వారా ప్రజలకు లభించే దైవసేవ ఏమిటి? ప్రతి ఒక్కరూ తమకు చేతనైన సహకారాన్ని ఎలా అందించవచ్చు?",
+  "ఈ ప్రశ్నలకు ఆధ్యాత్మిక సమాధానాలను, ఈ సేవ యొక్క నిజమైన ఉద్దేశాన్ని తెలుసుకోవడానికి రండి.",
+  "ఈ పవిత్ర కార్యం యొక్క నేపథ్యాన్ని, దాని ఆధ్యాత్మిక మహిమను కొనసాగించి తెలుసుకుందాం."]},
+ hi:{title:"ईश्वर की कृपा से आरंभ होने वाला एक महान आध्यात्मिक कार्य!", om:"ॐ नमः शिवाय!", btn:"अंदर चलें →", q:3, p:[
+  "आध्यात्मिक कार्य कोई साधारण काम नहीं है। हर कोई इसे केवल सोचने भर से शुरू करके सफलतापूर्वक पूरा नहीं कर सकता। किसी के पास धन, जनशक्ति और करने की इच्छा हो, तब भी ईश्वर की कृपा और आज्ञा के बिना ऐसे महान कार्य को पूरा करना आसान नहीं है।",
+  "चाहे कोई व्यक्ति हो या कोई ट्रस्ट, हमारा गहरा विश्वास है कि जब ईश्वर अवसर और मार्गदर्शन देते हैं, तभी ऐसा पवित्र कार्य शुरू होकर सफल हो सकता है।",
+  "उसी ईश्वरीय कृपा और आज्ञा के आधार पर हमने इस कोटिलिंग मंदिर के निर्माण का महान कार्य आरंभ किया है।",
+  "यह कार्य क्यों शुरू किया गया? कोटिलिंग मंदिर बनाने का आध्यात्मिक उद्देश्य क्या है? इसमें भाग लेने से लोगों को कौन-सी ईश्वर-सेवा प्राप्त होती है? हर व्यक्ति अपनी क्षमता के अनुसार योगदान कैसे दे सकता है?",
+  "इन प्रश्नों के आध्यात्मिक उत्तर और इस सेवा का सच्चा उद्देश्य जानने के लिए आइए।",
+  "आइए, इस पवित्र कार्य की पृष्ठभूमि और इसकी आध्यात्मिक महिमा को आगे जानें।"]}
+};
+
+/* ---------- Story text below the hero (client's text; Tamil is the original) ----------
+   Block types: k = kicker, h2 = title, h3 = sub-heading, p = paragraph, q = list of quote lines,
+   hl = highlighted line, end = closing line, om = final chant.
+   Kannada / Telugu / Hindi show English until the Tamil text is final and translated. */
+const WHY = {
+ ta:[
+  ['k',"பண்டைய மன்னர்கள் ஏன் சிவன் கோயில்களைக் கட்டினார்கள்?"],
+  ['h2',"மனிதப் பிறவியின் இறுதி இலக்கு – சிவபெருமானின் திருவடியும் முக்தியும்!"],
+  ['p',"இந்தப் பிரபஞ்சத்தில் மனிதன் பிறக்கிறான், வாழ்கிறான், இறுதியில் ஒருநாள் இந்த உடலை விட்டுப் பிரிகிறான். வாழும் காலத்தில் செல்வம், சொத்து, பதவி, புகழ், அதிகாரம் எனப் பலவற்றைத் தேடி ஓடுகிறான். ஆனால் இறக்கும் தருணத்தில் இவற்றில் எதையும் தன்னுடன் எடுத்துச் செல்ல முடியாது. அப்படியானால் மனிதப் பிறவியின் உண்மையான நோக்கம் என்ன?"],
+  ['p',"பிறவிப் பெருங்கடலைக் கடந்து, மீண்டும் பிறவாத நிலையை அடைவதே ஆன்மாவின் உயர்ந்த இலக்கு என்று சைவ சமயம் எடுத்துரைக்கிறது. அந்த நிலைக்குப் பெயர்தான் முக்தி அல்லது மோட்சம்."],
+  ['p',"சைவ சமய நம்பிக்கையின்படி, சிவபெருமானே பிறவிப் பிணியை அறுத்து, ஆன்மாவுக்கு முக்தி அருளும் முழுமுதற் பரம்பொருள். மனிதன் தனது வாழ்நாளின் இறுதியில் மனநிம்மதியுடன் சிவபெருமானை நினைத்து, அவருடைய திருவருளைப் பெற்று, பிறவித் துன்பத்திலிருந்து விடுபட வேண்டும் என்பதே சைவ சமயத்தின் உயர்ந்த ஆன்மீகக் கொள்கையாகும்."],
+  ['h3',"பண்டைய மன்னர்கள் ஏன் சிவன் கோயில்களைக் கட்டினார்கள்?"],
+  ['p',"சோழர்கள், பாண்டியர்கள், பல்லவர்கள் போன்ற பண்டைய தமிழக மன்னர்கள் ஏராளமான சிவன் கோயில்களைக் கட்டினார்கள். அவர்கள் கோயில்களைக் கட்டியது வெறும் புகழுக்காகவோ, கட்டடக் கலையை வெளிப்படுத்துவதற்காகவோ மட்டும் அல்ல. சிவபெருமானின் மீது கொண்ட ஆழ்ந்த பக்தியும், இறைநம்பிக்கையும், இறைத்தொண்டும் அதற்கான முக்கியக் காரணங்களாக இருந்தன."],
+  ['p',"ராஜராஜ சோழன் தஞ்சைப் பெரிய கோயிலையும், ராஜேந்திர சோழன் கங்கை கொண்ட சோழபுரம் சிவாலயத்தையும், பல்லவ மன்னன் ராஜசிம்மன் காஞ்சிபுரம் கைலாசநாதர் கோயிலையும் எழுப்பினார்கள். பாண்டிய மன்னர்களும் பல சிவாலயங்களின் வளர்ச்சிக்குப் பெரும் பங்களிப்புச் செய்தார்கள்."],
+  ['p',"அவர்கள் தங்களுடைய வாழ்நாளுக்குப் பிறகும் சிவபெருமானுக்கான வழிபாடு தொடர்ந்து நடைபெற வேண்டும் என்றும், தலைமுறை தலைமுறையாக மக்கள் இறைவனை வழிபட்டு அருள்பெற வேண்டும் என்றும் விரும்பினார்கள்."],
+  ['p',"அந்தக் காலத்தில் கோயில் என்பது வழிபாட்டுத் தலம் மட்டுமல்ல. அது கல்வி, கலை, இசை, நடனம், சிற்பக்கலை, அன்னதானம், விவசாயம், நீர்நிலைப் பராமரிப்பு மற்றும் சமூக ஒற்றுமை ஆகியவற்றின் மையமாகவும் விளங்கியது. ஆயிரக்கணக்கான மக்களுக்கு வேலைவாய்ப்பையும் வாழ்வாதாரத்தையும் வழங்கியது."],
+  ['h3',"சிவன் கோயில் கட்டுவதால் கிடைக்கும் ஆன்மீகப் பலன்"],
+  ['p',"இந்து சமய மரபின்படி, சிவபெருமானுக்குத் திருக்கோயில் அமைப்பது மிகப்பெரிய புண்ணியச் செயலாகக் கருதப்படுகிறது. கோயில் கட்டுவது மட்டுமல்லாமல், அங்கு நித்திய பூஜைகள் நடைபெற ஏற்பாடு செய்தல், நந்தவனம் அமைத்தல், கோயில் குளம் அமைத்தல், அன்னதானம் செய்தல், விளக்கேற்றுதல், கோயிலைப் பராமரித்தல் என அனைத்தும் இறைத்தொண்டாகப் போற்றப்படுகின்றன."],
+  ['p',"ஒருவர் தன்னுடைய செல்வத்தையும் உழைப்பையும் பயன்படுத்தி இறைவனுக்குத் திருக்கோயில் அமைத்து, பல தலைமுறை மக்கள் வழிபடுவதற்கான வாய்ப்பை உருவாக்குவது உயர்ந்த தர்மமாகும்."],
+  ['h3',"நம்மால் ஒரு சிவன் கோயிலைக் கட்ட முடியாவிட்டால் என்ன செய்வது?"],
+  ['p',"பண்டைய மன்னர்களைப் போலவே இன்றைய காலத்திலும் பலருக்கு சிவபெருமானுக்குத் திருக்கோயில் அமைக்க வேண்டும் என்ற பக்தியும் விருப்பமும் இருக்கிறது. ஆனால் ஒவ்வொரு மனிதராலும் தனியாக ஒரு பெரிய சிவன் கோயிலைக் கட்டுவது பொருளாதார ரீதியாகச் சாத்தியமற்றது."],
+  ['p',"அதற்காக நாம் இறைத்தொண்டில் பங்கேற்க முடியாது என்று நினைக்க வேண்டியதில்லை."],
+  ['p',"ஒருவர் தனியாகக் கோயில் கட்ட முடியாவிட்டாலும், பலர் ஒன்றிணைந்து உருவாக்கும் ஒரு மகத்தான சிவாலயத் திருப்பணியில் தன்னால் இயன்ற பங்களிப்பை வழங்க முடியும்."],
+  ['p',"அந்த உயர்ந்த நோக்கத்துடன்தான் பல கோடி சிவலிங்கங்கள் அமைந்த கோடிலிங்கத் திருக்கோயில் உருவாக்கும் திருப்பணியில் அனைவரையும் பங்கேற்க அழைக்கிறோம்."],
+  ['p',"ஒருவர் தன்னால் இயன்ற சிறிய தொகையை வழங்கலாம்; மற்றொருவர் பெரிய தொகையை வழங்கலாம். இன்னொருவர் கட்டுமானப் பொருட்களையோ, உழைப்பையோ வழங்கலாம். அவரவர் வசதிக்கும் சக்திக்கும் ஏற்ப இந்தப் புனிதத் திருப்பணியில் பங்கேற்கலாம்."],
+  ['p',"பலருடைய பக்தியும், சிறியதும் பெரியதுமான பங்களிப்புகளும் ஒன்றிணையும்போது ஒரு பிரம்மாண்டமான சிவாலயம் உருவாகும்."],
+  ['p',"இது வெறும் பொருளுதவி அல்ல. நமக்குப் பின்னரும் பல தலைமுறைகள் சிவபெருமானை வழிபடவும், இறையருள் பெறவும் வழிவகுக்கும் ஓர் உன்னதமான இறைத்தொண்டு. தனியாக ஒரு கோயிலைக் கட்ட முடியாத ஒவ்வொருவருக்கும், ஒரு மகத்தான சிவாலயத்தை உருவாக்குவதில் பங்கெடுக்கும் வாய்ப்பாக இது அமையும்."],
+  ['h3',"நமது கடமை – அடுத்த தலைமுறைக்கு ஓர் ஆன்மீகச் சொத்து!"],
+  ['p',"மனிதன் சம்பாதித்த செல்வமும், சேர்த்த சொத்துகளும் அவனுக்குப் பிறகு மற்றவர்களுக்குச் சொந்தமாகிவிடும். ஆனால் அவன் செய்த தர்மமும், இறைத்தொண்டும், பிறருக்கு அளித்த உதவிகளும் அவனுடைய வாழ்க்கைக்கு உண்மையான அர்த்தத்தை அளிக்கின்றன என்று நமது சமய மரபுகள் கூறுகின்றன."],
+  ['p',"பண்டைய மன்னர்கள் தங்களுடைய காலத்தில் சிவாலயங்களை உருவாக்கி, ஆயிரம் ஆண்டுகளுக்குப் பிறகும் மக்கள் வழிபடும் வகையில் ஆன்மீகப் பாரம்பரியத்தை நமக்கு விட்டுச் சென்றிருக்கிறார்கள்."],
+  ['p',"அதேபோல் நாமும் நம்முடைய தலைமுறையில் ஒரு மகத்தான சிவாலயம் உருவாகுவதற்குப் பங்களிப்போம். நம்மால் இயன்ற அளவில் கோடிலிங்கத் திருக்கோயில் திருப்பணியில் இணைவோம். நமக்குப் பின்னரும் பல தலைமுறைகள் சிவபெருமானை வழிபடுவதற்கான ஓர் ஆன்மீகச் சொத்தை உருவாக்குவோம்."],
+  ['q',["பிறப்பு என்பது இறைவன் கொடுத்த வாய்ப்பு.","வாழ்க்கை என்பது தர்மம் செய்வதற்கான களம்.","இறைவழிபாடு என்பது ஆன்மாவை உயர்த்தும் வழி.","முக்தி என்பது ஆன்மாவின் உயர்ந்த இலக்கு."]],
+  ['hl',"ஒருவர் தனியாகக் கோயில் கட்ட முடியாமல் இருக்கலாம்; ஆனால் பலர் ஒன்றிணைந்தால் ஒரு மகத்தான சிவாலயத்தை உருவாக்க முடியும்!"],
+  ['p',"வாருங்கள்! நம்மால் இயன்ற பங்களிப்பை வழங்குவோம். கோடிலிங்கத் திருக்கோயில் திருப்பணியில் பங்கேற்போம். சிவபெருமானின் திருவருளைப் பெறுவோம். நமது அடுத்த தலைமுறைக்கு அழியாத ஆன்மீகப் பாரம்பரியத்தை விட்டுச் செல்வோம்."],
+  ['end',"நாம் வாழும் காலத்தில் செய்யும் இறைத்தொண்டு, நமக்குப் பின்னரும் நிலைத்திருக்கட்டும்!"],
+  ['om',"ஓம் நமசிவாய! சிவாய நம!"]],
+ en:[
+  ['k',"Why did the ancient kings build Siva temples?"],
+  ['h2',"The final goal of human birth – the holy feet of Lord Siva and Mukti!"],
+  ['p',"In this universe a person is born, lives, and one day leaves this body. While alive, we run after wealth, property, position, fame and power. But at the moment of death, none of these can be taken along. Then what is the true purpose of human birth?"],
+  ['p',"Saivism teaches that the highest goal of the soul is to cross the great ocean of births and reach the state of never being born again. That state is called Mukti, or Moksha."],
+  ['p',"According to Saiva belief, Lord Siva is the Supreme Being who cuts the bonds of birth and grants liberation to the soul. The highest spiritual principle of Saivism is that, at the end of life, a person should think of Lord Siva with a peaceful mind, receive His grace and be freed from the suffering of rebirth."],
+  ['h3',"Why did the ancient kings build Siva temples?"],
+  ['p',"Ancient Tamil kings such as the Cholas, Pandyas and Pallavas built countless Siva temples. They did not build them only for fame or to show off their architecture. Deep devotion to Lord Siva, faith in God and service to God were the main reasons."],
+  ['p',"Raja Raja Chola built the Big Temple of Thanjavur, Rajendra Chola the Siva temple of Gangaikonda Cholapuram, and the Pallava king Rajasimha the Kailasanathar temple of Kanchipuram. The Pandya kings also contributed greatly to the growth of many Siva temples."],
+  ['p',"They wished that the worship of Lord Siva would continue even after their lifetime, and that people, generation after generation, would worship God and receive His grace."],
+  ['p',"In those days a temple was not only a place of worship. It was also a centre of education, art, music, dance, sculpture, annadhanam (offering of food), agriculture, care of water bodies and social harmony. It gave work and a livelihood to thousands of people."],
+  ['h3',"The spiritual merit of building a Siva temple"],
+  ['p',"In Hindu tradition, building a temple for Lord Siva is considered a supremely meritorious act. Not only building the temple, but arranging daily poojas, creating a flower garden, building a temple tank, offering annadhanam, lighting lamps and maintaining the temple are all honoured as service to God."],
+  ['p',"Using one's wealth and effort to build a temple for God, and creating a place where many generations can worship, is a high form of dharma."],
+  ['h3',"What if we cannot build a Siva temple ourselves?"],
+  ['p',"Like the ancient kings, many people today also have the devotion and the wish to build a temple for Lord Siva. But it is not financially possible for every person to build a large Siva temple alone."],
+  ['p',"That does not mean we cannot take part in service to God."],
+  ['p',"Even if one cannot build a temple alone, one can offer what one can to a great Siva temple that many people build together."],
+  ['p',"With that noble purpose, we invite everyone to take part in building the Kotilinga temple, made up of many crores of Siva Lingams."],
+  ['p',"One person may give a small amount; another may give a large amount. Someone else may give building materials or their labour. Everyone can take part in this sacred work according to their means and ability."],
+  ['p',"When the devotion of many people and their small and large contributions come together, a magnificent Siva temple will rise."],
+  ['p',"This is not just financial help. It is a noble service to God that will help many generations after us worship Lord Siva and receive His grace. For everyone who cannot build a temple alone, it is a chance to share in creating a great Siva temple."],
+  ['h3',"Our duty – a spiritual heritage for the next generation!"],
+  ['p',"The wealth a person earns and the property they gather belong to others after them. But our religious traditions say that the dharma they did, their service to God and the help they gave others are what give their life its true meaning."],
+  ['p',"The ancient kings built Siva temples in their time and left us a spiritual heritage where people still worship a thousand years later."],
+  ['p',"In the same way, let us help a great Siva temple rise in our own generation. Let us join the Kotilinga temple work as far as we can, and create a spiritual heritage where many generations after us can worship Lord Siva."],
+  ['q',["Birth is an opportunity given by God.","Life is the field for doing dharma.","Worship is the path that lifts the soul.","Mukti is the highest goal of the soul."]],
+  ['hl',"One person may not be able to build a temple alone; but when many come together, a great Siva temple can be created!"],
+  ['p',"Come! Let us offer what we can. Let us take part in the Kotilinga temple work. Let us receive the grace of Lord Siva, and leave an everlasting spiritual heritage for our next generation."],
+  ['end',"May the service to God we do in our lifetime live on after us!"],
+  ['om',"Om Namah Shivaya! Sivaya Nama!"]]
+};
+
+function renderWhy(code){
+  const blocks = WHY[code] || WHY.en, box = $('#whyStory');
+  if(!box) return;
+  box.innerHTML = '';
+  const add = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    el.className = (cls ? cls + ' ' : '') + 'reveal';
+    if(text !== undefined) el.textContent = text;
+    box.appendChild(el); return el;
+  };
+  blocks.forEach(([type, val]) => {
+    if(type === 'k') add('div', 'kicker', val);
+    else if(type === 'h2' || type === 'h3') add(type, '', val);
+    else if(type === 'q'){ const d = add('div', 'quote'); val.forEach(line => { const p = document.createElement('p'); p.textContent = line; d.appendChild(p); }); }
+    else if(type === 'p') add('p', '', val);
+    else add('p', type, val);                                      // hl, end, om
+  });
+  try{ box.querySelectorAll('.reveal').forEach(el => io.observe(el)); }catch(e){}   // io is ready after first load
+}
+
+/* Fill the hero (first screen after the doors) with the client's message in the chosen language. */
+function renderHero(code){
+  const m = MSG[code] || MSG.ta, box = $('#heroMsg');
+  $('#heroTitle').textContent = m.title;
+  box.innerHTML = '';
+  // All of the client's text, shown as two paragraphs: (1) the grace that began the work, (2) the questions and invitation.
+  [m.p.slice(0, m.q), m.p.slice(m.q)].forEach(group => {
+    const p = document.createElement('p');
+    p.textContent = group.join(' ');
+    box.appendChild(p);
+  });
+  $('#heroOm').textContent = m.om;
+}
+
 function enter(code){
   clearInterval(cycle);
   setLang(code);
@@ -497,7 +711,7 @@ function enter(code){
 function fillTestData(){
   const f = document.getElementById('regForm').elements;
   const d = { name: 'Ramesh Kumar', phone: '9876543210', address: '12, Car Street, Tiruvannamalai - 606601', email: 'ramesh.test@gmail.com',
-              rasi: 'மேஷம்', star: 'அஸ்வினி', gotra: 'சிவ கோத்திரம்', referrer: 'Yasir' };
+              special_date: '1985-04-14', rasi: 'மேஷம்', star: 'அஸ்வினி', gotra: 'சிவ கோத்திரம்', referrer: 'Yasir' };
   Object.entries(d).forEach(([k, v]) => { if(f[k]) f[k].value = v; });
   f.consent.checked = true;
 }
