@@ -55,3 +55,5 @@ Then open http://127.0.0.1:5577/frontend/index2.html
 - [ ] Set the settings in the table above to their live values
 - [ ] Add Terms, Privacy, Refund and Contact pages
 - [ ] Get the Kannada, Telugu and Hindi text checked by native speakers
+
+<!-- push test -->
