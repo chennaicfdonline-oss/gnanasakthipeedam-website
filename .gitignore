@@ -1,0 +1,16 @@
+# Secrets: never commit these
+config.php
+api/config.php
+.env
+*.key
+*key-details*
+rzp_*secret*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Local archives
+*.zip

@@ -1,0 +1,10 @@
+# Hostinger (Apache): block access to hidden files such as .env and .git
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# lib.php only holds helpers; it must not be called directly
+<Files "lib.php">
+  Require all denied
+</Files>
