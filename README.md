@@ -21,10 +21,11 @@ frontend/
 backend/
   settings.php          public flags for the page (payment on/off, test prefill)
   create-order.php      creates the Razorpay order on the server (uses the Key Secret)
-  complete.php          verifies the payment signature, then builds the WhatsApp link
+  complete.php          verifies the payment signature, e-mails the details, then builds the WhatsApp link
+  mailer.php            small SMTP mailer for Gmail / Hostinger email (blocked from direct access)
   lib.php               shared helpers (blocked from direct access)
   .env.example          template for backend/.env  (.env itself is git-ignored)
-  .htaccess             blocks .env and lib.php on Apache (Hostinger)
+  .htaccess             blocks .env, lib.php and mailer.php on Apache (Hostinger)
 .htaccess               blocks hidden files (.env, .git) everywhere
 dev-router.php          same blocking for PHP's built-in server (local testing)
 ```
@@ -38,6 +39,10 @@ The page calls the backend at `../backend/` (see `API_BASE` in `frontend/index2.
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | `rzp_test_...` | Client's `rzp_live_...` |
 | `AMOUNT_PAISE` | `10000` (₹100) | **`650000`** (₹6,500) |
 | `WHATSAPP_NUMBER` | Developer's number | **Client's number** |
+| `MAIL_ENABLED` | `true` | `true` |
+| `SMTP_USER` / `SMTP_PASS` | A Gmail + its App Password | Client Gmail App Password, or Hostinger email (`smtp.hostinger.com`) |
+| `MAIL_TO` | Developer's Gmail | **Client's Gmail** |
+| `MAIL_CUSTOMER` | `false` | `true` if the customer should get a confirmation |
 
 Security: the amount is set on the server, and the WhatsApp "PAID" message is only built after the Razorpay signature has been verified.
 
