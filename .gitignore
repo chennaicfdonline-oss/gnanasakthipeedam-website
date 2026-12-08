@@ -1,7 +1,6 @@
-# Secrets: never commit these
-config.php
-api/config.php
+# Secrets: never commit these (matches backend/.env too)
 .env
+config.php
 *.key
 *key-details*
 rzp_*secret*

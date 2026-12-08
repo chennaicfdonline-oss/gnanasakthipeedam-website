@@ -1,0 +1,7 @@
+# Block .env (secrets) and lib.php (helpers only) in the backend folder
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<Files "lib.php">
+  Require all denied
+</Files>

@@ -1,5 +1,5 @@
 <?php
-// Shared helpers for the API. Settings and secrets come from ../.env (never committed).
+// Shared helpers for the backend. Settings and secrets come from backend/.env (never committed).
 declare(strict_types=1);
 
 function env_load(string $file): array
@@ -16,7 +16,7 @@ function env_load(string $file): array
     return $vars;
 }
 
-$GLOBALS['ENV'] = env_load(__DIR__ . '/../.env');
+$GLOBALS['ENV'] = env_load(__DIR__ . '/.env');
 
 function env(string $key, string $default = ''): string
 {

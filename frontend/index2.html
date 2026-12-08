@@ -365,10 +365,10 @@ body.ready .hero-c>:nth-child(4){animation-delay:.75s}
 <script>
 /* ===================== SETTINGS =====================
    Keys, amount, WhatsApp number and test flags live on the server in .env (see .env.example).
-   The page reads them through the PHP API in api/. Nothing secret or personal is in this file.
+   The page reads them through the PHP files in ../backend/. Nothing secret or personal is in this file.
 */
 const CONFIG = {
-  API_BASE: 'api/'
+  API_BASE: '../backend/'   // where the PHP files are, relative to this page
 };
 let SETTINGS = { payment_enabled: true, test_prefill: false };
 
