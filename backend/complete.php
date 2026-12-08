@@ -75,7 +75,9 @@ if (env_bool('MAIL_ENABLED', false)) {
     // 1) Notification to the Trust / admin (MAIL_TO)
     $subject = ($isTest ? '[TEST] ' : '') . 'New registration - ' . $form['name']
              . (!empty($result['paid']) ? ' - Rs. ' . number_format($result['amount'] / 100) . ' paid' : '');
-    $err = smtp_send(mail_list(env('MAIL_TO')), $subject, $text, $html, $form['email']);
+    $adminTo = mail_list(env('MAIL_TO'));
+    $err = smtp_send($adminTo, $subject, $text, $html, $form['email']);
+    mail_log('admin', $adminTo, $err);
     if ($err !== '') error_log('[mail admin] ' . $err);
     $result['mail_sent'] = ($err === '');
 
@@ -87,6 +89,7 @@ if (env_bool('MAIL_ENABLED', false)) {
                . '<p>Thank you. Your Dhyanalingam registration with <b>' . htmlspecialchars($trust) . '</b> has been received.</p>'
                . $html . '<p style="color:#666">For any help, reply to this mail.</p></div>';
         $cErr = smtp_send([$form['email']], ($isTest ? '[TEST] ' : '') . 'Registration confirmed - ' . $trust, $cText, $cHtml);
+        mail_log('customer', [$form['email']], $cErr);
         if ($cErr !== '') error_log('[mail customer] ' . $cErr);
     }
 }

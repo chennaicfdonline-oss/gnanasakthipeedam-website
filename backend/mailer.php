@@ -10,6 +10,17 @@ function mail_hdr(string $s): string
     return preg_match('/[^\x20-\x7E]/', $s) ? '=?UTF-8?B?' . base64_encode($s) . '?=' : $s;
 }
 
+/**
+ * Append one line to backend/.mail.log (a dotfile, so .htaccess / dev-router block it from the web;
+ * *.log is git-ignored). Records who, what and the server's reply, never the password.
+ */
+function mail_log(string $what, array $to, string $err): void
+{
+    $line = date('Y-m-d H:i:s') . " | $what | to=" . implode(',', $to) . ' | '
+          . ($err === '' ? 'SENT: ' . ($GLOBALS['MAIL_LAST_REPLY'] ?? '') : 'FAILED: ' . $err);
+    @file_put_contents(__DIR__ . '/.mail.log', str_replace(["\r", "\n"], ' ', $line) . "\n", FILE_APPEND | LOCK_EX);
+}
+
 /** Keep only valid e-mail addresses from a comma-separated list. */
 function mail_list(string $csv): array
 {
@@ -60,6 +71,7 @@ function smtp_send(array $to, string $subject, string $text, string $html = '', 
     $cmd = function (string $c, array $ok) use ($fp, $read): string {
         if ($c !== '') fwrite($fp, $c . "\r\n");
         [$code, $msg] = $read();
+        $GLOBALS['MAIL_LAST_REPLY'] = $msg;   // last server reply, e.g. Gmail's "250 2.0.0 OK ... gsmtp"
         return in_array($code, $ok, true) ? '' : ($msg !== '' ? $msg : 'No reply from server');
     };
 
@@ -79,13 +91,12 @@ function smtp_send(array $to, string $subject, string $text, string $html = '', 
     if ($err !== '') { fclose($fp); return 'SMTP: ' . $err; }
 
     // Build the message: plain text, plus HTML when given.
-    $domain  = substr(strrchr($from, '@'), 1);
+    // Date and Message-ID are left to the mail server (Gmail / Hostinger add their own).
+    // A self-made Message-ID with @gmail.com made Gmail accept the mail but never deliver it.
     $headers = [
-        'Date: ' . date('r'),
         'From: ' . mail_hdr($fromNm) . " <$from>",
         'To: ' . implode(', ', $to),
         'Subject: ' . mail_hdr($subject),
-        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $domain . '>',
         'MIME-Version: 1.0',
     ];
     if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $headers[] = "Reply-To: <$replyTo>";
@@ -105,7 +116,9 @@ function smtp_send(array $to, string $subject, string $text, string $html = '', 
     }
 
     $err = $cmd(implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.", [250]);
+    $accepted = $GLOBALS['MAIL_LAST_REPLY'] ?? '';
     fwrite($fp, "QUIT\r\n");
+    $GLOBALS['MAIL_LAST_REPLY'] = $accepted;
     fclose($fp);
     return $err === '' ? '' : 'SMTP: ' . $err;
 }

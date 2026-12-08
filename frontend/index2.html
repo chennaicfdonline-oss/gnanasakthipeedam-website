@@ -425,6 +425,9 @@ const T = {
  err_phone:{ta:"சரியான 10 இலக்க எண்ணை உள்ளிடவும்.",en:"Enter a valid 10-digit phone number.",kn:"ಮಾನ್ಯ 10 ಅಂಕಿಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",te:"సరైన 10 అంకెల నంబర్ నమోదు చేయండి.",hi:"सही 10 अंकों का नंबर दर्ज करें."},
  pay_title:{ta:"கட்டணத்தைச் செலுத்துங்கள்",en:"Complete your payment",kn:"ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",te:"మీ చెల్లింపును పూర్తి చేయండి",hi:"अपना भुगतान पूरा करें"},
  pay_method:{ta:"கட்டண முறையைத் தேர்ந்தெடுக்கவும்",en:"Choose a payment method",kn:"ಪಾವತಿ ವಿಧಾನವನ್ನು ಆಯ್ಕೆಮಾಡಿ",te:"చెల్లింపు విధానాన్ని ఎంచుకోండి",hi:"भुगतान का तरीका चुनें"},
+ mail_lbl:{ta:"மின்னஞ்சல்",en:"Email",kn:"ಇಮೇಲ್",te:"ఈమెయిల్",hi:"ईमेल"},
+ mail_ok:{ta:"விவரங்கள் அனுப்பப்பட்டன",en:"Details sent",kn:"ವಿವರಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ",te:"వివరాలు పంపబడ్డాయి",hi:"विवरण भेजा गया"},
+ mail_fail:{ta:"அனுப்ப முடியவில்லை – WhatsApp-இல் அனுப்புங்கள்",en:"Not sent – please send on WhatsApp",kn:"ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ – WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ",te:"పంపలేకపోయాం – WhatsApp లో పంపండి",hi:"नहीं भेजा जा सका – WhatsApp पर भेजें"},
  demo_badge:{ta:"TEST MODE – உண்மையான பணம் எடுக்கப்படாது",en:"TEST MODE – no real money is charged",kn:"TEST MODE – ನಿಜವಾದ ಹಣ ಕಡಿತವಾಗುವುದಿಲ್ಲ",te:"TEST MODE – నిజమైన డబ్బు తీసుకోబడదు",hi:"TEST MODE – असली पैसा नहीं कटेगा"},
  demo_pay:{ta:"₹6,500 செலுத்து (test)",en:"Pay ₹6,500 (test)",kn:"₹6,500 ಪಾವತಿಸಿ (test)",te:"₹6,500 చెల్లించండి (test)",hi:"₹6,500 भुगतान करें (test)"},
  cancel:{ta:"ரத்து செய்",en:"Cancel",kn:"ರದ್ದುಮಾಡಿ",te:"రద్దు చేయండి",hi:"रद्द करें"},
@@ -600,6 +603,7 @@ function done(res){
   const dl = $('#okDetails'); dl.innerHTML = '';
   const rows = [[t('f_name'), data.name], [t('f_phone'), data.phone]];
   if(res.paid) rows.push([t('amount'), '₹' + (res.amount / 100).toLocaleString('en-IN')], [t('pay_id'), res.payment_id]);
+  if(res.mail_sent !== undefined) rows.push([t('mail_lbl'), res.mail_sent ? '✓ ' + t('mail_ok') : t('mail_fail')]);
   const okT = $('#okTitle'), okP = $('#okText');
   okT.dataset.i = res.paid ? 'success_title' : 'sent_title'; okT.textContent = t(okT.dataset.i);
   okP.dataset.i = res.paid ? 'success_text' : 'sent_text'; okP.textContent = t(okP.dataset.i);
