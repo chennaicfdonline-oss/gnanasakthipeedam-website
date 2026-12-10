@@ -1,9 +1,10 @@
 <?php
-// Step 2: verify the Razorpay payment signature, e-mail the details (Gmail SMTP),
-// then build the WhatsApp Click-to-Chat link.
+// Step 2: verify the Razorpay payment signature, give the receipt number(s),
+// then build the WhatsApp Click-to-Chat link. (Step 3, send-receipt.php, mails the receipt PDF.)
 // The WhatsApp number and mail settings come from .env, so they are not in the page source.
 require __DIR__ . '/lib.php';
 require __DIR__ . '/mailer.php';
+date_default_timezone_set('Asia/Kolkata');
 
 $d = read_json();
 $form = validate_form($d['form'] ?? []);
@@ -26,25 +27,58 @@ if (env_bool('PAYMENT_ENABLED', true)) {
 
     // Read the verified payment for its real amount and method.
     $p      = rzp_request('GET', '/payments/' . rawurlencode($paymentId));
-    $amount = (int) ($p['amount'] ?? amount_paise());
+    $amount = (int) ($p['amount'] ?? price_for($form['count'])['total']);
     $method = (string) ($p['method'] ?? 'razorpay');
     $test   = strpos(env('RAZORPAY_KEY_ID'), 'rzp_test_') === 0;
 
-    $lines[] = 'Payment: Rs. ' . number_format($amount / 100) . ' PAID' . ($test ? ' (TEST)' : '');
+    // Number of Lingams: taken from the amount really paid (the form value is used only if it matches).
+    $count = $form['count'];
+    if (price_for($count)['total'] !== $amount) {
+        $guess = (int) round($amount / max(1, price_for(1)['total']));
+        if ($guess >= 1 && price_for(lingam_count($guess))['total'] === $amount) $count = lingam_count($guess);
+    }
+    $price = price_for($count);
+    $price['fees'] = fee_breakdown($amount, is_array($p) ? $p : []);
+    $fz  = $price['fees'];
+    $rs  = fn(int $paise) => 'Rs. ' . number_format($paise / 100, 2);
+    $pc  = fn($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.') . '%';
+
+    // Receipt numbers for this payment (00001, or 00001-00005 for five Lingams), given once per payment.
+    $rec = receipt_allocate($paymentId, $count, []);
+    $rno = $rec ? receipt_no((int) $rec['from'], (int) $rec['to']) : '';
+
+    if ($rno !== '') $lines[] = 'Receipt No: ' . $rno;
+    $lines[] = 'Lingams: ' . $count;
+    $lines[] = 'Price: Rs. ' . number_format($price['unit'] / 100) . ' x ' . $count . ' = Rs. ' . number_format($price['subtotal'] / 100);
+    if ($price['gst'] > 0) $lines[] = 'GST (' . $price['gst_rate'] . '%): ' . $rs($price['gst']);
+    $lines[] = 'Total paid (incl. GST & Razorpay charges): ' . $rs($amount) . ' PAID' . ($test ? ' (TEST)' : '');
+    $lines[] = '';
+    $lines[] = '*Razorpay transaction - charges*';
+    $lines[] = 'Transaction amount: ' . $rs($amount);
+    $lines[] = '1. Razorpay fee (' . $pc($fz['fee_pct']) . '): ' . $rs($fz['fee']);
+    $lines[] = '2. GST on the Razorpay fee (' . $pc($fz['fee_gst_pct']) . '): ' . $rs($fz['fee_gst']);
+    $lines[] = '3. CGST (' . $pc($fz['fee_gst_pct'] / 2) . '): ' . $rs($fz['cgst']);
+    $lines[] = '4. SGST (' . $pc($fz['fee_gst_pct'] / 2) . '): ' . $rs($fz['sgst']);
+    $lines[] = 'Total charges (1 + 2): ' . $rs($fz['fee_total']);
+    $lines[] = 'Net amount after charges: ' . $rs($fz['net']);
+    $lines[] = 'Note: GST is only on the Razorpay fee (' . $rs($fz['fee']) . '), not on ' . $rs($amount)
+             . '. GST and all charges are included in ' . $rs($amount) . '; nothing extra is collected.';
+    $lines[] = '';
     $lines[] = 'Payment ID: ' . $paymentId;
     $lines[] = 'Method: ' . $method;
-    $result  = ['paid' => true, 'payment_id' => $paymentId, 'amount' => $amount, 'test' => $test];
+    $result  = ['paid' => true, 'payment_id' => $paymentId, 'amount' => $amount, 'test' => $test,
+                'count' => $count, 'receipt_no' => $rno, 'price' => $price, 'date' => date('d-m-Y'), 'method' => $method];
 } else {
     $lines[] = 'New registration (payment pending)';
 }
 
-date_default_timezone_set('Asia/Kolkata');
 $lines[] = 'Date: ' . date('d/m/Y, h:i a');
 $lines[] = '';
 $lines[] = 'Name: ' . $form['name'];
 $lines[] = 'Phone: ' . $form['phone'];
 if ($form['email'] !== '')    $lines[] = 'Email: ' . $form['email'];
 $lines[] = 'Address: ' . $form['address'];
+if ($form['aadhaar'] !== '')  $lines[] = 'Aadhaar: ' . $form['aadhaar'];
 if ($form['special_date'] !== '') $lines[] = $form['date_type'] . ': ' . $form['special_date'];
 if ($form['rasi'] !== '')     $lines[] = 'Rasi: ' . $form['rasi'];
 if ($form['star'] !== '')     $lines[] = 'Nakshatra: ' . $form['star'];
@@ -55,44 +89,26 @@ $lines[] = 'Language: ' . $lang;
 $number = preg_replace('/\D/', '', env('WHATSAPP_NUMBER'));
 if ($number === '') json_out(['error' => 'WhatsApp number is not configured on the server (.env).'], 500);
 
-// ---------- E-mail (free: Gmail SMTP with an App Password) ----------
-// A mail problem never blocks the WhatsApp step: it is logged and reported as mail_sent=false.
-if (env_bool('MAIL_ENABLED', false)) {
-    $trust  = env('TRUST_NAME', 'Gnana Sakthi Peedam');
-    $isTest = !empty($result['test']);
-    $text   = str_replace('*', '', implode("\n", $lines));
-    $rows   = '';
-    foreach ($lines as $l) {
-        if (strpos($l, ': ') === false) continue;
-        [$k, $v] = explode(': ', $l, 2);
-        $rows .= '<tr><td style="padding:6px 12px;color:#666;border-bottom:1px solid #eee">' . htmlspecialchars($k)
-               . '</td><td style="padding:6px 12px;border-bottom:1px solid #eee"><b>' . htmlspecialchars($v) . '</b></td></tr>';
+// ---------- E-mail ----------
+// For a paid registration the mails go from send-receipt.php, right after the browser has made the receipt PDF
+// with this receipt number. Without payment (PAYMENT_ENABLED=false) they go now, without a receipt.
+if (!empty($result['paid'])) {
+    // Keep what send-receipt.php needs (only until the mails are sent; then it is removed).
+    $rec = receipts_update(function (array &$db) use ($paymentId, $lines, $form, $result) {
+        if (!isset($db['payments'][$paymentId])) return null;
+        if (empty($db['payments'][$paymentId]['mailed'])) {
+            $db['payments'][$paymentId]['record'] = ['lines' => $lines, 'form' => $form, 'result' => $result];
+        }
+        return $db['payments'][$paymentId];
+    });
+    if ($rec === null) {
+        error_log('[receipts] cannot use the receipts file - mailing now without a receipt');
+        $result += send_registration_mails($lines, $form, $result);
+    } else {
+        $result['mail_pending'] = env_bool('MAIL_ENABLED', false) && empty($rec['mailed']);
     }
-    $html = '<div style="font-family:Arial,sans-serif;max-width:560px">'
-          . '<h2 style="color:#8a1c1c;margin:0 0 4px">' . htmlspecialchars($trust) . '</h2>'
-          . '<p style="margin:0 0 14px;color:#444">Dhyanalingam Registration' . ($isTest ? ' <b style="color:#c60">(TEST)</b>' : '') . '</p>'
-          . '<table style="border-collapse:collapse;width:100%;font-size:14px">' . $rows . '</table></div>';
-
-    // 1) Notification to the Trust / admin (MAIL_TO)
-    $subject = ($isTest ? '[TEST] ' : '') . 'New registration - ' . $form['name']
-             . (!empty($result['paid']) ? ' - Rs. ' . number_format($result['amount'] / 100) . ' paid' : '');
-    $adminTo = mail_list(env('MAIL_TO'));
-    $err = smtp_send($adminTo, $subject, $text, $html, $form['email']);
-    mail_log('admin', $adminTo, $err);
-    if ($err !== '') error_log('[mail admin] ' . $err);
-    $result['mail_sent'] = ($err === '');
-
-    // 2) Optional confirmation to the customer (only when MAIL_CUSTOMER=true and they gave an e-mail)
-    if (env_bool('MAIL_CUSTOMER', false) && $form['email'] !== '') {
-        $cText = "Dear {$form['name']},\n\nThank you. Your Dhyanalingam registration with $trust has been received.\n\n"
-               . $text . "\n\nFor any help, reply to this mail.\n\n- $trust";
-        $cHtml = '<div style="font-family:Arial,sans-serif;max-width:560px"><p>Dear ' . htmlspecialchars($form['name']) . ',</p>'
-               . '<p>Thank you. Your Dhyanalingam registration with <b>' . htmlspecialchars($trust) . '</b> has been received.</p>'
-               . $html . '<p style="color:#666">For any help, reply to this mail.</p></div>';
-        $cErr = smtp_send([$form['email']], ($isTest ? '[TEST] ' : '') . 'Registration confirmed - ' . $trust, $cText, $cHtml);
-        mail_log('customer', [$form['email']], $cErr);
-        if ($cErr !== '') error_log('[mail customer] ' . $cErr);
-    }
+} else {
+    $result += send_registration_mails($lines, $form, $result);
 }
 
 $result['wa_link'] ='https://wa.me/' . $number . '?text=' . rawurlencode(implode("\n", $lines));

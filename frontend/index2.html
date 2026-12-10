@@ -29,6 +29,7 @@ img{max-width:100%;display:block}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #d8a65355;filter:brightness(1.06)}
 .btn.ghost{background:transparent;color:var(--gold2)}
 .btn.wine{background:var(--wine);border-color:var(--wine);color:#fff}
+.success .rcpt{margin-top:10px;color:var(--wine);border-color:var(--wine)}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .kicker{font-family:var(--head);font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
 html:not([lang=en]) .kicker,html:not([lang=en]) .card .no{letter-spacing:0;font-size:15px}
@@ -73,7 +74,7 @@ background:radial-gradient(circle,#d8a65333 2px,transparent 3px) 0 0/46px 46px,l
 
 /* ---------- HERO MESSAGE: the client's welcome text on the first screen ---------- */
 .hero-msg{max-width:900px;margin:0 auto}
-.hero .hero-msg p{text-align:justify;text-align-last:center;hyphens:auto;font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.85;color:#f3e6cf;margin:0 auto 16px;max-width:none;text-shadow:0 2px 12px #000c}
+.hero .hero-msg p{text-align:justify;text-align-last:center;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal;font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.85;color:#f3e6cf;margin:0 auto 16px;max-width:none;text-shadow:0 2px 12px #000c}
 .hero-msg p.q{color:#f5d18c;font-style:italic;border-left:3px solid #d8a65399;border-right:3px solid #d8a65399;padding:8px 16px;border-radius:8px;background:#14070a80}
 @media(max-width:640px){.hero .hero-msg p{text-align:left;text-align-last:auto}}
 .hero-om{font-family:var(--head);font-size:clamp(24px,3vw,34px);color:var(--gold2);margin:8px 0 22px;text-shadow:0 4px 24px #000a}
@@ -115,21 +116,20 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .lingam{background:#fff;padding:90px 0;text-align:center;border-top:1px solid #eadfcd}
 .lingam h2{color:var(--wine);font-size:clamp(26px,3.6vw,42px);margin:6px 0 10px}
 .lingam .lead{max-width:760px;margin:0 auto 40px;font-size:clamp(16px,1.9vw,19px);color:#5a463f}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1020px;margin:0 auto}
-.fact{background:var(--cream);border:1px solid #eadfcd;border-radius:14px;padding:22px 16px}
-.fact .num{font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--wine);line-height:1.1}
-.fact .num small{font-size:.45em;font-weight:700;margin-left:4px}
-.fact b{display:block;margin-top:6px;color:#3d2c26}
-.fact span{display:block;font-size:14px;color:#7a655c;margin-top:4px}
-.fact.hl{background:var(--wine);border-color:var(--wine)}
-.fact.hl .num,.fact.hl b,.fact.hl span{color:#fff}
+.lingam .specs{position:relative;display:block;width:100%;max-width:min(760px,100%);margin:0 auto;padding:0;border:2px solid var(--gold);border-radius:18px;overflow:hidden;background:#eef5fb;cursor:zoom-in;box-shadow:0 24px 60px #2a0e1126;font:inherit}
+.lingam .specs img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.lingam .specs:hover img{transform:scale(1.02)}
+.lingam .specs .zoom{position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:30px;background:#14070ad9;color:#ffe3a6;font-size:13px;font-weight:700;border:1px solid #d8a65399}
+.lingam .specs:hover .zoom,.lingam .specs:focus-visible .zoom{background:var(--gold);color:var(--deep)}
+.lingam .specs:focus-visible{outline:3px solid #d8a653;outline-offset:4px}
 .lingam .note{margin:28px auto 0;max-width:760px;color:#5a463f;font-size:15px}
 .tale{max-width:820px;margin:0 auto;text-align:left}
 .tale .kicker{text-align:center}
 .tale h2{text-align:center;line-height:1.35;margin:8px 0 34px}
 .tale h3{color:var(--wine);font-size:clamp(20px,2.4vw,26px);text-align:center;line-height:1.45;margin:52px 0 20px}
 .tale h3:before{content:"❖";display:block;color:var(--gold);font-size:18px;margin-bottom:8px}
-.tale p{font-size:clamp(16px,1.8vw,18px);line-height:1.95;color:#4a3832;margin:0 0 18px}
+.tale p{font-size:clamp(16px,1.8vw,18px);line-height:1.95;color:#4a3832;margin:0 0 22px;text-align:justify;text-align-last:center;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal}
+@media(max-width:640px){.tale p{text-align:left;text-align-last:auto}}
 .tale .quote{margin:46px auto 30px;padding:26px 22px;border-radius:16px;background:linear-gradient(135deg,var(--wine),#3a1216);text-align:center;box-shadow:0 14px 40px #5a1a1f33}
 .tale .quote p{color:#fff4d9;margin:8px 0;font-weight:600;font-size:clamp(16px,2vw,19px)}
 .tale .quote p:before{content:"✦ ";color:var(--gold)}
@@ -153,6 +153,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .scene.on{opacity:1}
+.scene{pointer-events:none}.scene.on{pointer-events:auto}
 .scene .blur{position:absolute;left:-2%;top:-2%;width:26%;height:26%;background-size:cover;background-position:center;filter:blur(7px) brightness(.42) saturate(1.25);transform:scale(4);transform-origin:0 0}
 .scene .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 50%,transparent 20%,#14070ad9 78%)}
 .frame{position:absolute;right:7vw;top:50%;width:min(42vw,74vh,560px);aspect-ratio:1;transform:translateY(-50%) scale(.94);border-radius:20px;overflow:hidden;border:1px solid #d8a65399;box-shadow:0 30px 90px #000c,0 0 0 10px #d8a65312;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
@@ -172,6 +173,27 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .frame.poster .pfoot{text-align:center;line-height:1.35;padding:12px 10px 14px;background:linear-gradient(180deg,#9b1c1c,#5a0f12);border-top:3px solid var(--gold)}
 .frame.poster .pfoot b{display:block;color:#ffd84a;font-size:clamp(18px,2vw,26px);font-family:var(--head)}
 .frame.poster .pfoot span{display:block;color:#fff;font-weight:700;font-size:clamp(14px,1.5vw,19px)}
+/* Dosha-parihara picture: sits inside the old animated circle (rings keep spinning), picture stays still; tap to see it whole */
+.frame.dosha{padding:0;cursor:zoom-in;font:inherit;color:inherit}
+.frame.dosha .disc{position:absolute;inset:19%;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 5px #d8a65322,0 0 40px #ffcf7a66;animation:glow 4s ease-in-out infinite;z-index:1}
+.frame.dosha .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.08);transition:transform .6s ease;padding:0;border-radius:0;animation:none;filter:none}
+.scene.on .frame.dosha .disc img{transform:scale(1.08)}
+.scene.on .frame.dosha:hover .disc img{transform:scale(1.16)}
+.frame.dosha .zoom{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:6px 12px;border-radius:30px;background:#14070ad9;color:#ffe3a6;font-size:13px;font-weight:700;border:1px solid #d8a65399}
+.frame.dosha:hover .zoom,.frame.dosha:focus-visible .zoom{background:var(--gold);color:var(--deep)}
+.frame.dosha:focus-visible{outline:3px solid #ffcf7a;outline-offset:4px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 5px #d8a65322,0 0 30px #ffcf7a55}50%{box-shadow:0 0 0 8px #d8a65333,0 0 60px #ffcf7aaa}}
+/* Sample receipt (scene 5): tap to enlarge */
+.frame.bill{padding:0;cursor:zoom-in;font:inherit;color:inherit;background:#fff;border:2px solid var(--gold)}
+.frame.bill img,.scene.on .frame.bill img{padding:8px;mix-blend-mode:normal;object-fit:contain;transform:none}
+.frame.bill .zoom{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:6px 12px;border-radius:30px;background:#14070ad9;color:#ffe3a6;font-size:13px;font-weight:700;border:1px solid #d8a65399}
+.frame.bill:hover .zoom,.frame.bill:focus-visible .zoom{background:var(--gold);color:var(--deep)}
+.frame.bill:focus-visible{outline:3px solid #ffcf7a;outline-offset:4px}
+.chapters{pointer-events:none}.chapters .card{pointer-events:auto}
+.lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:14px;background:#0a0305f0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lightbox.show{opacity:1;visibility:visible}
+.lightbox img{max-width:100%;max-height:calc(100vh - 28px);border-radius:12px;box-shadow:0 20px 80px #000}
+.lightbox .x{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #d8a653;background:#14070acc;color:#ffe3a6;font-size:24px;line-height:1;cursor:pointer}
 .frame.round{border-radius:50%;background:radial-gradient(circle,#5a1a1f,#14070a 70%);border-color:#d8a653}
 .frame.round img{object-fit:contain;padding:22%;border-radius:50%;animation:spin 60s linear infinite;filter:drop-shadow(0 0 30px #ffcf7a99)}
 .frame.round:before,.frame.round:after{content:"";position:absolute;border-radius:50%;border:2px dashed #d8a65377;inset:8%;animation:spin 30s linear infinite reverse;z-index:2}
@@ -197,6 +219,17 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .reg-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
 .fee{background:linear-gradient(160deg,#3a1216,#1a070a);color:#fff4e0;border-radius:18px;padding:32px;position:relative;overflow:hidden}
 .fee:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px dashed #d8a65344;animation:spin 40s linear infinite}
+.fee .amt small{display:block;font:600 14px var(--body);color:#e9c98f;margin-top:2px}
+.qty{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px 16px;background:#faf5ec;border:1px solid #eadfcd;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.qty .qlbl{font-weight:700;font-size:14px}
+.stepper{display:flex;align-items:center;border:1px solid #dbcdb9;border-radius:10px;overflow:hidden;background:#fffcf7}
+.stepper button{width:40px;height:42px;border:0;background:#f3e6cf;color:var(--wine);font-size:22px;font-weight:800;cursor:pointer}
+.stepper button:hover{background:var(--gold)}
+.stepper input{width:64px;height:42px;border:0;text-align:center;font:700 18px var(--body);color:var(--ink);background:transparent;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qsum{justify-self:end;text-align:right;font-weight:800;color:var(--wine);font-size:17px;line-height:1.35}
+.qsum small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.qty{grid-template-columns:1fr auto}.qsum{grid-column:1/-1;justify-self:start;text-align:left}}
 .fee .amt{font-family:"Cinzel",serif;font-size:54px;color:var(--gold2);line-height:1.2;margin:6px 0 18px}
 .fee ul{list-style:none;padding:0;margin:0 0 18px}
 .fee li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid #ffffff14}
@@ -217,10 +250,22 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 /* ---------- CONTACT / FOOTER ---------- */
 .contact{background:var(--deep);color:#f3e2cc;padding:60px 0}
 .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact .thanks{max-width:860px;margin:0 auto 46px;padding:0 20px;text-align:center}
+.contact .thanks .om{display:block;font-family:var(--head);font-size:30px;color:var(--gold2);text-shadow:0 0 18px #ffb84d88;line-height:1}
+.contact .thanks p{margin:10px 0 14px;font-family:var(--head);font-size:clamp(18px,2.2vw,25px);line-height:1.6;color:#ffe3a6}
+.contact .thanks .line{display:block;width:140px;height:2px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .contact h3{color:var(--gold2);font-size:20px}
 .contact a{color:var(--gold2)}
+.contact .reach>span{display:block;margin-bottom:6px}.contact .reach a{word-break:break-all}
 .foot{background:#1a070a;color:#d9bfa6;font-size:12px;padding:18px 0}
 .foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.snd{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:40px;border:1px solid var(--gold);background:#14070ae6;color:#ffe3a6;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 25px #0005}
+.snd[hidden]{display:none}
+.snd:hover{background:var(--gold);color:var(--deep)}
+.snd .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.snd .eq i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.snd .eq i:nth-child(2){animation-delay:.2s}.snd .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
 .float{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--wa);color:#fff;border-radius:40px;padding:11px 18px;font-weight:800;font-size:13px;box-shadow:0 8px 25px #0005}
 
 /* ---------- MODALS ---------- */
@@ -263,6 +308,8 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
  .scene.on .frame{transform:translateX(-50%) scale(1)}
  .frame.tall{width:min(50vw,30vh)}
  .frame.poster{width:min(58vw,26vh)}
+ .frame.dosha .zoom,.frame.bill .zoom{font-size:11px;padding:4px 9px;bottom:3.5%}
+ .lingam .specs .zoom{font-size:11px;padding:4px 9px;right:8px;bottom:8px}
  .frame.poster .ptop{padding:10px 6px 34px}.frame.poster .ptop b{font-size:17px}.frame.poster .ptop span{font-size:12px}.frame.poster .ptop i{font-size:16px}
  .frame.poster .pfoot{padding:8px 6px 10px}.frame.poster .pfoot b{font-size:16px}.frame.poster .pfoot span{font-size:12.5px}
  .dots{left:auto;right:12px}
@@ -332,8 +379,8 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
       <div class="scene on" data-s="0"><div class="blur" style="background-image:url(assets/arunachala-temple.webp)"></div><div class="shade"></div><div class="frame poster"><div class="pimg"><img src="assets/arunachala-temple.webp" alt="Arunachala hill and the Tiruvannamalai temple tower"><div class="ptop"><b>ஞான சக்தி பீடம்</b><span>திருவண்ணாமலை</span><i aria-hidden="true">ॐ</i></div></div><div class="pfoot"><b>குருவே சரணம்!</b><span>சிவமே தவம் தவமே சிவம்!</span></div></div></div>
       <div class="scene" data-s="1"><div class="blur" style="background-image:url(assets/project.webp)"></div><div class="shade"></div><div class="frame"><img src="assets/project.webp" alt="Kodi Lingam project concept: nine Shivalingams"></div></div>
       <div class="scene" data-s="2"><div class="blur" style="background-image:url(assets/project.webp)"></div><div class="shade"></div><div class="frame tall"><img src="assets/lingam.webp" alt="Shivalingam carved from a single stone"></div></div>
-      <div class="scene" data-s="3"><div class="shade" style="background:radial-gradient(circle at 70% 50%,#6a2a1a,#14070a 70%)"></div><div class="lamps" id="lamps"></div><div class="frame round"><img src="assets/logo.webp" alt="Peedam emblem"></div></div>
-      <div class="scene" data-s="4"><div class="blur" style="background-image:url(assets/arunachala-temple.webp)"></div><div class="shade"></div><div class="frame tall"><img src="assets/brochure.webp" alt="Registration brochure"></div></div>
+      <div class="scene" data-s="3"><div class="shade" style="background:radial-gradient(circle at 70% 50%,#6a2a1a,#14070a 70%)"></div><div class="lamps" id="lamps"></div><button type="button" class="frame round dosha zoomable" id="doshaOpen" aria-label="Open the picture in full size"><span class="disc"><img src="assets/dosha-parihara.webp" alt="Doshas removed and spiritual benefits of building a Sivalingam: Vastu, Jataka, Pitru, Karma, Naga, Rahu-Ketu, Sani and Sevvai doshas; peace, health, growth, debt relief, children, marriage, long life and moksha"></span><span class="zoom" data-i="zoom_hint"></span></button></div>
+      <div class="scene" data-s="4"><div class="blur" style="background-image:url(assets/arunachala-temple.webp)"></div><div class="shade"></div><button type="button" class="frame tall bill zoomable" aria-label="Open the sample receipt in full size"><img src="assets/sample-receipt.webp?v=7" alt="Sample donation receipt from Gnana Sakthi Peedam: receipt no. 00001 for 1 Dhyanalingam, Rs. 6,500, with the Razorpay charges: 2% fee Rs. 130, 18% GST on the fee Rs. 23.40, net to the Trust Rs. 6,346.60"><span class="zoom" data-i="zoom_hint"></span></button></div>
       <div class="dots" id="dots"><b class="on"></b><b></b><b></b><b></b><b></b></div>
     </div>
     <div class="chapters">
@@ -351,13 +398,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
       <div class="kicker reveal" data-i="lg_kicker"></div>
       <h2 class="reveal" data-i="lg_title"></h2>
       <p class="lead reveal" data-i="lg_lead"></p>
-      <div class="facts">
-        <div class="fact hl reveal"><div class="num">68<small data-i="lg_ft"></small></div><b data-i="lg_total"></b><span data-i="lg_total_s"></span></div>
-        <div class="fact reveal"><div class="num">48<small data-i="lg_ft"></small></div><b data-i="lg_bana"></b><span data-i="lg_bana_s"></span></div>
-        <div class="fact reveal"><div class="num">20<small data-i="lg_ft"></small></div><b data-i="lg_peedam"></b><span data-i="lg_peedam_s"></span></div>
-        <div class="fact reveal"><div class="num">20<small data-i="lg_ft"></small></div><b data-i="lg_circ"></b><span data-i="lg_circ_s"></span></div>
-        <div class="fact reveal"><div class="num">₹6,500</div><b data-i="lg_reg"></b><span data-i="lg_reg_s"></span></div>
-      </div>
+      <button type="button" class="specs zoomable reveal" aria-label="Open the Lingam measurements picture in full size"><img src="assets/lingam-specs.webp?v=2" width="1312" height="1199" loading="lazy" alt="Lingam measurements: total height 68 ft (48 ft Lingam / Paanam + 20 ft Padma Peedam), Padma Peedam 20 ft wide and long, Avudaiyar with Gomukha spout, drainage channel and outlet"><span class="zoom" data-i="zoom_hint"></span></button>
       <p class="note reveal" data-i="lg_yt"></p>
     </div>
   </section>
@@ -369,12 +410,17 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
       <div class="reg-grid">
         <div class="fee reveal">
           <div class="kicker" data-i="fee_label"></div>
-          <div class="amt">₹6,500</div>
+          <div class="amt"><span id="feeAmt">₹6,500</span><small data-i="per_lingam"></small></div>
           <ul><li data-i="inc1"></li><li data-i="inc2"></li><li data-i="s4"></li></ul>
           <small data-i="fee_note"></small>
         </div>
         <form class="form reveal" id="regForm" novalidate>
           <h3 data-i="form_title"></h3>
+          <div class="qty">
+            <span class="qlbl"><span data-i="f_count"></span> *</span>
+            <div class="stepper"><button type="button" id="qMinus" aria-label="−">−</button><input name="count" id="qty" type="number" inputmode="numeric" min="1" max="108" value="1" required><button type="button" id="qPlus" aria-label="+">+</button></div>
+            <div class="qsum" id="qSum"></div>
+          </div>
           <div class="fields">
             <label class="field"><span><span data-i="f_name"></span> *</span><input name="name" required maxlength="120" autocomplete="name"></label>
             <label class="field"><span><span data-i="f_phone"></span> *</span><input name="phone" id="phone" type="tel" required maxlength="15" autocomplete="tel" inputmode="tel"></label>
@@ -382,10 +428,11 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
             <label class="field"><span data-i="f_email"></span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
             <label class="field"><span data-i="f_dtype"></span><select name="date_type"><option value="Date of birth" data-i="opt_dob"></option><option value="Wedding date" data-i="opt_wed"></option></select></label>
             <label class="field"><span data-i="f_date"></span><input name="special_date" id="specialDate" type="date"></label>
-            <label class="field"><span data-i="f_rasi"></span><input name="rasi" maxlength="60"></label>
-            <label class="field"><span data-i="f_star"></span><input name="star" maxlength="60"></label>
+            <label class="field"><span data-i="f_rasi"></span><select name="rasi" id="rasiSel"></select></label>
+            <label class="field"><span data-i="f_star"></span><select name="star" id="starSel"></select></label>
             <label class="field"><span data-i="f_gotra"></span><input name="gotra" maxlength="60"></label>
-            <label class="field wide"><span data-i="f_ref"></span><input name="referrer" maxlength="120"></label>
+            <label class="field"><span data-i="f_aadhaar"></span><input name="aadhaar" id="aadhaar" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="XXXX XXXX XXXX" pattern="[2-9][0-9]{3} ?[0-9]{4} ?[0-9]{4}"></label>
+            <label class="field"><span data-i="f_ref"></span><input name="referrer" maxlength="120" autocomplete="off"></label>
           </div>
           <label class="consent"><input type="checkbox" name="consent" required><span data-i="consent"></span></label>
           <button class="btn wine" type="submit" id="payBtn" data-i="pay_btn"></button>
@@ -397,14 +444,20 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact">
+    <div class="thanks reveal"><span class="om" aria-hidden="true">ॐ</span><p data-i="thanks"></p><span class="line" aria-hidden="true"></span></div>
     <div class="wrap">
       <div><h3 data-i="nav_contact"></h3><p data-i="addr"></p><p>Our People Hindu Spiritual Trust · Reg. No. 227/2019</p></div>
-      <div><h3>WhatsApp</h3><p><a href="https://wa.me/919940244981" target="_blank" rel="noopener">+91 99402 44981</a><br><span data-i="phone"></span>: <a href="tel:+914428190609">044-28190609</a><br>GPay: 99402 44981<br>gnanasakthipeedam.in</p></div>
+      <div><h3 data-i="reach"></h3><p class="reach"><span><span data-i="phone"></span>: <a href="tel:+919940244981">+91 99402 44981</a></span><span><span data-i="mail"></span>: <a href="mailto:gnanasakthipeedam@gmail.com">gnanasakthipeedam@gmail.com</a></span></p></div>
     </div>
   </section>
 </main>
 <footer class="foot"><div class="wrap"><span>© 2026 Gnana Sakthi Peedam · Our People Hindu Spiritual Trust</span><span data-i="sivaya"></span></div></footer>
+<audio id="welcomeAudio" src="assets/welcome-audio.mp3" preload="auto"></audio>
+<button type="button" class="snd" id="sndBtn" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i="snd_stop"></span></button>
 <a class="float" href="https://wa.me/919940244981" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp ↗</a>
+
+<!-- ============ FULL-SIZE PICTURE ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture"><button type="button" class="x" id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""></div>
 
 <!-- ============ SUCCESS → WHATSAPP ============ -->
 <div class="modal" id="okModal" role="dialog" aria-modal="true">
@@ -415,6 +468,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
     <div class="badge" id="okTest" data-i="demo_badge" hidden></div>
     <dl class="details" id="okDetails"></dl>
     <a class="btn wa" id="waBtn" href="#" data-i="wa_btn"></a>
+    <a class="btn ghost rcpt" id="rcptBtn" href="#" data-i="rcpt_btn" hidden></a>
     <p class="count"><span id="count"></span><br><span data-i="wa_hint"></span></p>
   </div></div>
 </div>
@@ -447,11 +501,11 @@ const T = {
  c1p:{ta:"அருணாசலேஸ்வரராக சிவபெருமான் அக்னி வடிவில் அருள்புரியும் திருவண்ணாமலையில், சிவபக்தியையும் ஆன்மிகச் சேவையையும் வளர்க்க ஞான சக்தி பீடம் உருவானது.",en:"In Tiruvannamalai, where Lord Shiva is worshipped as Arunachaleswara in the form of fire, Gnana Sakthi Peedam was formed to nurture Shiva devotion and spiritual service.",kn:"ಶಿವನು ಅರುಣಾಚಲೇಶ್ವರನಾಗಿ ಅಗ್ನಿ ರೂಪದಲ್ಲಿ ಪೂಜಿಸಲ್ಪಡುವ ತಿರುವಣ್ಣಾಮಲೈಯಲ್ಲಿ, ಶಿವಭಕ್ತಿ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಸೇವೆಯನ್ನು ಬೆಳೆಸಲು ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ ಸ್ಥಾಪನೆಯಾಯಿತು.",te:"శివుడు అరుణాచలేశ్వరుడిగా అగ్ని రూపంలో పూజించబడే తిరువణ్ణామలైలో, శివభక్తిని మరియు ఆధ్యాత్మిక సేవను పెంపొందించడానికి జ్ఞాన శక్తి పీఠం ఏర్పడింది.",hi:"तिरुवन्नामलै में, जहाँ भगवान शिव अरुणाचलेश्वर के रूप में अग्नि स्वरूप में पूजे जाते हैं, शिव भक्ति और आध्यात्मिक सेवा को बढ़ाने के लिए ज्ञान शक्ति पीठ की स्थापना हुई."},
  c2t:{ta:"கனவு: கோடிலிங்கத் திருப்பணி",en:"The vision: Kodi Lingam Thiruppani",kn:"ಕನಸು: ಕೋಟಿ ಲಿಂಗ ತಿರುಪ್ಪಣಿ",te:"సంకల్పం: కోటి లింగ తిరుప్పణి",hi:"संकल्प: कोटि लिंग तिरुप्पणि"},
  c2p:{ta:"அஷ்டலிங்கம், நவலிங்கம், கோடிலிங்கம் என சிவனைத் தரிசிக்கும் வகையில், 3 × 3 அமைப்பில் ஒன்பது பெரும் சிவலிங்கங்களுடன் ஓர் ஆலயம் திட்டமிடப்பட்டுள்ளது.",en:"A temple is planned where devotees can worship Shiva as Ashtalingam, Navalingam and Kodi Lingam, with nine great Shivalingams in a 3 × 3 arrangement.",kn:"ಅಷ್ಟಲಿಂಗ, ನವಲಿಂಗ ಮತ್ತು ಕೋಟಿ ಲಿಂಗ ರೂಪಗಳಲ್ಲಿ ಶಿವನನ್ನು ದರ್ಶಿಸಲು, 3 × 3 ವಿನ್ಯಾಸದಲ್ಲಿ ಒಂಬತ್ತು ಬೃಹತ್ ಶಿವಲಿಂಗಗಳೊಂದಿಗೆ ಒಂದು ದೇವಾಲಯವನ್ನು ಯೋಜಿಸಲಾಗಿದೆ.",te:"అష్టలింగం, నవలింగం, కోటి లింగం రూపాల్లో శివుడిని దర్శించుకునేలా, 3 × 3 అమరికలో తొమ్మిది మహా శివలింగాలతో ఒక ఆలయం ప్రణాళిక చేయబడింది.",hi:"अष्टलिंग, नवलिंग और कोटि लिंग के रूप में शिव दर्शन के लिए, 3 × 3 व्यवस्था में नौ विशाल शिवलिंगों के साथ एक मंदिर की योजना बनाई गई है."},
- c3t:{ta:"11,11,111 லிங்கம் ஒரே கல்லில்",en:"11,11,111 Lingams in one stone",kn:"ಒಂದೇ ಕಲ್ಲಿನಲ್ಲಿ 11,11,111 ಲಿಂಗಗಳು",te:"ఒకే రాతిలో 11,11,111 లింగాలు",hi:"एक ही पत्थर में 11,11,111 लिंग"},
+ c3t:{ta:"ஒரே கல்லில் 11,11,111 லிங்கங்கள்",en:"11,11,111 Lingams in a single stone",kn:"ಒಂದೇ ಕಲ್ಲಿನಲ್ಲಿ 11,11,111 ಲಿಂಗಗಳು",te:"ఒకే రాతిలో 11,11,111 లింగాలు",hi:"एक ही पत्थर में 11,11,111 लिंग"},
  c3p:{ta:"ஒவ்வொரு சிவலிங்கமும் ஒரே கல்லில் வடிக்கத் திட்டமிடப்பட்டுள்ளது. பதிவு செய்யப்பட்ட லிங்கங்களுக்கு தினசரி பூஜைகள் நடைபெறும்.",en:"Each Shivalingam is planned to be carved from a single stone. Registered lingams will receive daily pujas.",kn:"ಪ್ರತಿಯೊಂದು ಶಿವಲಿಂಗವನ್ನು ಒಂದೇ ಕಲ್ಲಿನಿಂದ ಕೆತ್ತಲು ಯೋಜಿಸಲಾಗಿದೆ. ನೋಂದಾಯಿತ ಲಿಂಗಗಳಿಗೆ ಪ್ರತಿದಿನ ಪೂಜೆ ನಡೆಯುತ್ತದೆ.",te:"ప్రతి శివలింగాన్ని ఒకే రాతితో చెక్కడానికి ప్రణాళిక చేయబడింది. నమోదు చేసిన లింగాలకు ప్రతిరోజూ పూజలు జరుగుతాయి.",hi:"हर शिवलिंग को एक ही पत्थर से तराशने की योजना है. पंजीकृत लिंगों की प्रतिदिन पूजा होगी."},
- c4t:{ta:"அனைவருக்கும் திறந்த கருவறை",en:"A sanctum open to all",kn:"ಎಲ್ಲರಿಗೂ ತೆರೆದ ಗರ್ಭಗುಡಿ",te:"అందరికీ తెరిచిన గర్భగుడి",hi:"सबके लिए खुला गर्भगृह"},
- c4p:{ta:"உண்டியலும் தரிசனக் கட்டணமும் இல்லாமல், அனைவரும் கருவறைக்குள் வந்து சிவனைத் தரிசிக்கலாம்.",en:"Without a hundi or a darshan fee, everyone can enter the sanctum and have darshan of Lord Shiva.",kn:"ಹುಂಡಿ ಅಥವಾ ದರ್ಶನ ಶುಲ್ಕ ಇಲ್ಲದೆ, ಎಲ್ಲರೂ ಗರ್ಭಗುಡಿಯೊಳಗೆ ಬಂದು ಶಿವನ ದರ್ಶನ ಪಡೆಯಬಹುದು.",te:"హుండీ లేదా దర్శన రుసుము లేకుండా, అందరూ గర్భగుడిలోకి వచ్చి శివుడిని దర్శించుకోవచ్చు.",hi:"बिना हुंडी और बिना दर्शन शुल्क के, हर कोई गर्भगृह में आकर भगवान शिव के दर्शन कर सकता है."},
- c5t:{ta:"சிவத்தொண்டில் உங்கள் பெயர்",en:"Your name in Shiva's service",kn:"ಶಿವಸೇವೆಯಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು",te:"శివసేవలో మీ పేరు",hi:"शिव सेवा में आपका नाम"},
+ c4t:{ta:"அனைவரின் தோஷங்களும் நிவர்த்தியாகும் ஒரே பரிகாரத் தலம்",en:"The one sacred place where everyone's doshas are removed",kn:"ಎಲ್ಲರ ದೋಷಗಳು ನಿವಾರಣೆಯಾಗುವ ಏಕೈಕ ಪರಿಹಾರ ಕ್ಷೇತ್ರ",te:"అందరి దోషాలు నివారణ అయ్యే ఏకైక పరిహార క్షేత్రం",hi:"सबके दोषों का निवारण करने वाला एकमात्र परिहार स्थल"},
+ c4p:{ta:"உண்டியலும் தரிசனக் கட்டணமும் இல்லாமல், அனைவரும் கோடிலிங்கத்தைத் தரிசிக்கலாம்.",en:"Without a hundi or a darshan fee, everyone can have darshan of the Kodi Lingam.",kn:"ಹುಂಡಿ ಅಥವಾ ದರ್ಶನ ಶುಲ್ಕವಿಲ್ಲದೆ, ಎಲ್ಲರೂ ಕೋಟಿಲಿಂಗದ ದರ್ಶನ ಪಡೆಯಬಹುದು.",te:"హుండీ లేదా దర్శన రుసుము లేకుండా, అందరూ కోటిలింగాన్ని దర్శించుకోవచ్చు.",hi:"बिना हुंडी या दर्शन शुल्क के, सभी कोटिलिंग के दर्शन कर सकते हैं।"},
+ c5t:{ta:"சிவத்தொண்டில் உங்கள் பங்களிப்பு",en:"Your contribution to Shiva's service",kn:"ಶಿವಸೇವೆಯಲ್ಲಿ ನಿಮ್ಮ ಕೊಡುಗೆ",te:"శివసేవలో మీ భాగస్వామ్యం",hi:"शिव सेवा में आपका योगदान"},
  c5p:{ta:"ஒரு தியானலிங்கத்தைப் பதிவு செய்வதன் மூலம், தலைமுறைகள் கடந்தும் பக்தர்கள் தரிசிக்கும் புனிதத் திருப்பணியில் உங்கள் பெயரும் இடம்பெறும்.",en:"By registering a Dhyanalingam, your name becomes part of a sacred service that devotees will visit for generations.",kn:"ಒಂದು ಧ್ಯಾನಲಿಂಗವನ್ನು ನೋಂದಾಯಿಸುವ ಮೂಲಕ, ತಲೆಮಾರುಗಳವರೆಗೆ ಭಕ್ತರು ದರ್ಶಿಸುವ ಪವಿತ್ರ ಸೇವೆಯಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರೂ ಸೇರುತ್ತದೆ.",te:"ఒక ధ్యానలింగాన్ని నమోదు చేయడం ద్వారా, తరతరాలుగా భక్తులు దర్శించుకునే పవిత్ర సేవలో మీ పేరు కూడా భాగమవుతుంది.",hi:"एक ध्यानलिंग पंजीकृत करके, आपका नाम उस पावन सेवा का हिस्सा बनता है जिसके दर्शन पीढ़ियों तक भक्त करेंगे."},
  cta_register:{ta:"தியானலிங்கம் பதிவு செய்ய",en:"Register a Dhyanalingam",kn:"ಧ್ಯಾನಲಿಂಗ ನೋಂದಾಯಿಸಿ",te:"ధ్యానలింగం నమోదు చేయండి",hi:"ध्यानलिंग पंजीकृत करें"},
  reg_title:{ta:"தியானலிங்கம் பதிவு",en:"Dhyanalingam registration",kn:"ಧ್ಯಾನಲಿಂಗ ನೋಂದಣಿ",te:"ధ్యానలింగం నమోదు",hi:"ध्यानलिंग पंजीकरण"},
@@ -467,18 +521,8 @@ const T = {
  lg_kicker:{ta:"ஞான சக்தி பீடம் · நமது மக்கள் இந்து சமய அறக்கட்டளை",en:"Gnana Sakthi Peedam · Our People Hindu Spiritual Trust",kn:"ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ · Our People Hindu Spiritual Trust",te:"జ్ఞాన శక్తి పీఠం · Our People Hindu Spiritual Trust",hi:"ज्ञान शक्ति पीठम · Our People Hindu Spiritual Trust"},
  lg_title:{ta:"கோடி தியான லிங்கம் – 68 அடி உயர லிங்கம்",en:"Koti Dhyana Lingam – a 68-foot Lingam",kn:"ಕೋಟಿ ಧ್ಯಾನ ಲಿಂಗ – 68 ಅಡಿ ಎತ್ತರದ ಲಿಂಗ",te:"కోటి ధ్యాన లింగం – 68 అడుగుల లింగం",hi:"कोटि ध्यान लिंगम – 68 फ़ुट ऊँचा लिंगम"},
  lg_lead:{ta:"உலக நன்மைக்காக திருவண்ணாமலை கிரிவலப் பாதையில் உருவாகும் தியான லிங்கம்.",en:"A meditation Lingam rising for the welfare of the world, on the Girivalam path in Tiruvannamalai.",kn:"ಲೋಕ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ತಿರುವಣ್ಣಾಮಲೈ ಗಿರಿವಲಂ ಮಾರ್ಗದಲ್ಲಿ ನಿರ್ಮಾಣವಾಗುತ್ತಿರುವ ಧ್ಯಾನ ಲಿಂಗ.",te:"లోక కళ్యాణం కోసం తిరువణ్ణామలై గిరివలం మార్గంలో రూపుదిద్దుకుంటున్న ధ్యాన లింగం.",hi:"विश्व कल्याण के लिए तिरुवण्णामलै के गिरिवलम पथ पर बन रहा ध्यान लिंगम।"},
- lg_ft:{ta:"அடி",en:"ft",kn:"ಅಡಿ",te:"అడుగులు",hi:"फ़ुट"},
- lg_total:{ta:"மொத்த உயரம்",en:"Total height",kn:"ಒಟ್ಟು ಎತ್ತರ",te:"మొత్తం ఎత్తు",hi:"कुल ऊँचाई"},
- lg_total_s:{ta:"பீடம் 20 அடி + பாண லிங்கம் 48 அடி",en:"Peedam 20 ft + Bana Lingam 48 ft",kn:"ಪೀಠ 20 ಅಡಿ + ಬಾಣ ಲಿಂಗ 48 ಅಡಿ",te:"పీఠం 20 అడుగులు + బాణ లింగం 48 అడుగులు",hi:"पीठम 20 फ़ुट + बाण लिंगम 48 फ़ुट"},
- lg_bana:{ta:"பாண லிங்கம்",en:"Bana Lingam",kn:"ಬಾಣ ಲಿಂಗ",te:"బాణ లింగం",hi:"बाण लिंगम"},
- lg_bana_s:{ta:"பீடத்தின் மேல் 48 அடி உயரம்",en:"48 ft tall, above the Peedam",kn:"ಪೀಠದ ಮೇಲೆ 48 ಅಡಿ ಎತ್ತರ",te:"పీఠంపై 48 అడుగుల ఎత్తు",hi:"पीठम के ऊपर 48 फ़ुट ऊँचा"},
- lg_peedam:{ta:"பீடம்",en:"Peedam (base)",kn:"ಪೀಠ",te:"పీఠం",hi:"पीठम (आधार)"},
- lg_peedam_s:{ta:"20 அடி உயரம் · 20 × 20 அடி",en:"20 ft high · 20 × 20 ft",kn:"20 ಅಡಿ ಎತ್ತರ · 20 × 20 ಅಡಿ",te:"20 అడుగుల ఎత్తు · 20 × 20 అడుగులు",hi:"20 फ़ुट ऊँचा · 20 × 20 फ़ुट"},
- lg_circ:{ta:"சுற்றளவு",en:"Circumference",kn:"ಸುತ್ತಳತೆ",te:"చుట్టుకొలత",hi:"परिधि"},
- lg_circ_s:{ta:"லிங்கத்தின் சுற்றளவு",en:"Around the Lingam",kn:"ಲಿಂಗದ ಸುತ್ತಳತೆ",te:"లింగం చుట్టుకొలత",hi:"लिंगम की परिधि"},
- lg_reg:{ta:"லிங்கப் பதிவு",en:"Lingam registration",kn:"ಲಿಂಗ ನೋಂದಣಿ",te:"లింగ నమోదు",hi:"लिंगम पंजीकरण"},
- lg_reg_s:{ta:"ஒரு லிங்கத்திற்கு",en:"Per Lingam",kn:"ಒಂದು ಲಿಂಗಕ್ಕೆ",te:"ఒక్కో లింగానికి",hi:"प्रति लिंगम"},
  lg_yt:{ta:"மேலும் விவரங்களுக்கு ஞான சக்தி பீடம் YouTube சேனலைப் பாருங்கள்.",en:"For more details, watch the Gnana Sakthi Peedam YouTube channel.",kn:"ಹೆಚ್ಚಿನ ವಿವರಗಳಿಗೆ ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠ YouTube ಚಾನೆಲ್ ನೋಡಿ.",te:"మరిన్ని వివరాల కోసం జ్ఞాన శక్తి పీఠం YouTube ఛానెల్ చూడండి.",hi:"अधिक जानकारी के लिए ज्ञान शक्ति पीठम का YouTube चैनल देखें।"},
+ zoom_hint:{ta:"🔍 பெரிதாகப் பார்க்க",en:"🔍 Tap to enlarge",kn:"🔍 ದೊಡ್ಡದಾಗಿ ನೋಡಿ",te:"🔍 పెద్దగా చూడండి",hi:"🔍 बड़ा करके देखें"},
  f_dtype:{ta:"தேதி வகை",en:"Date type",kn:"ದಿನಾಂಕದ ವಿಧ",te:"తేదీ రకం",hi:"तारीख़ का प्रकार"},
  opt_dob:{ta:"பிறந்த தேதி",en:"Date of birth",kn:"ಜನ್ಮ ದಿನಾಂಕ",te:"పుట్టిన తేదీ",hi:"जन्म तिथि"},
  opt_wed:{ta:"திருமண தேதி",en:"Wedding date",kn:"ವಿವಾಹ ದಿನಾಂಕ",te:"వివాహ తేదీ",hi:"विवाह तिथि"},
@@ -486,20 +530,31 @@ const T = {
  f_rasi:{ta:"ராசி",en:"Rasi",kn:"ರಾಶಿ",te:"రాశి",hi:"राशि"},
  f_star:{ta:"நட்சத்திரம்",en:"Nakshatra",kn:"ನಕ್ಷತ್ರ",te:"నక్షత్రం",hi:"नक्षत्र"},
  f_gotra:{ta:"கோத்திரம்",en:"Gotra",kn:"ಗೋತ್ರ",te:"గోత్రం",hi:"गोत्र"},
+ opt_pick:{ta:"— தேர்ந்தெடுக்கவும் —",en:"— Select —",kn:"— ಆಯ್ಕೆಮಾಡಿ —",te:"— ఎంచుకోండి —",hi:"— चुनें —"},
  f_ref:{ta:"அறிமுகம் செய்பவர் பெயர்",en:"Referred by",kn:"ಪರಿಚಯಿಸಿದವರು",te:"పరిచయం చేసినవారు",hi:"परिचयकर्ता"},
+ f_count:{ta:"லிங்கங்களின் எண்ணிக்கை",en:"Number of Lingams",kn:"ಲಿಂಗಗಳ ಸಂಖ್ಯೆ",te:"లింగాల సంఖ్య",hi:"लिंगों की संख्या"},
+ per_lingam:{ta:"ஒரு லிங்கத்திற்கு",en:"per Lingam",kn:"ಪ್ರತಿ ಲಿಂಗಕ್ಕೆ",te:"ఒక్కో లింగానికి",hi:"प्रति लिंग"},
+ gst_na:{ta:"GST பொருந்தாது",en:"GST not applicable",kn:"GST ಅನ್ವಯಿಸುವುದಿಲ್ಲ",te:"GST వర్తించదు",hi:"GST लागू नहीं"},
+ gst_incl:{ta:"GST {r}% சேர்த்து",en:"incl. GST {r}%",kn:"GST {r}% ಸೇರಿ",te:"GST {r}% కలిపి",hi:"GST {r}% सहित"},
+ rcpt_no:{ta:"ரசீது எண்",en:"Receipt No.",kn:"ರಸೀದಿ ಸಂಖ್ಯೆ",te:"రసీదు సంఖ్య",hi:"रसीद संख्या"},
+ f_aadhaar:{ta:"ஆதார் எண் (விருப்பம்)",en:"Aadhaar number (optional)",kn:"ಆಧಾರ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ)",te:"ఆధార్ నంబర్ (ఐచ్ఛికం)",hi:"आधार नंबर (वैकल्पिक)"},
  req:{ta:"* கட்டாயம்",en:"* Required",kn:"* ಕಡ್ಡಾಯ",te:"* తప్పనిసరి",hi:"* आवश्यक"},
  consent:{ta:"பதிவுக்காக இந்த விவரங்களை பீடத்துடன் பகிர ஒப்புக்கொள்கிறேன்.",en:"I agree to share these details with the Peedam for registration.",kn:"ನೋಂದಣಿಗಾಗಿ ಈ ವಿವರಗಳನ್ನು ಪೀಠದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",te:"నమోదు కోసం ఈ వివరాలను పీఠంతో పంచుకోవడానికి నేను అంగీకరిస్తున్నాను.",hi:"मैं पंजीकरण के लिए ये विवरण पीठ के साथ साझा करने के लिए सहमत हूँ."},
- pay_btn:{ta:"₹6,500 செலுத்த தொடரவும் →",en:"Proceed to pay ₹6,500 →",kn:"₹6,500 ಪಾವತಿಸಲು ಮುಂದುವರಿಯಿರಿ →",te:"₹6,500 చెల్లించడానికి కొనసాగండి →",hi:"₹6,500 भुगतान के लिए आगे बढ़ें →"},
+ pay_btn:{ta:"{amt} செலுத்த தொடரவும் →",en:"Proceed to pay {amt} →",kn:"{amt} ಪಾವತಿಸಲು ಮುಂದುವರಿಯಿರಿ →",te:"{amt} చెల్లించడానికి కొనసాగండి →",hi:"{amt} भुगतान के लिए आगे बढ़ें →"},
  secure:{ta:"Razorpay மூலம் பாதுகாப்பான கட்டணம் (UPI, கார்டு, நெட் பேங்கிங்)",en:"Secure payment via Razorpay (UPI, cards, net banking)",kn:"Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ (UPI, ಕಾರ್ಡ್, ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್)",te:"Razorpay ద్వారా సురక్షిత చెల్లింపు (UPI, కార్డ్, నెట్ బ్యాంకింగ్)",hi:"Razorpay द्वारा सुरक्षित भुगतान (UPI, कार्ड, नेट बैंकिंग)"},
  err_fill:{ta:"கட்டாய விவரங்களை நிரப்பவும்.",en:"Please fill in the required details.",kn:"ದಯವಿಟ್ಟು ಕಡ್ಡಾಯ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.",te:"దయచేసి తప్పనిసరి వివరాలను నింపండి.",hi:"कृपया आवश्यक विवरण भरें."},
  err_phone:{ta:"சரியான 10 இலக்க எண்ணை உள்ளிடவும்.",en:"Enter a valid 10-digit phone number.",kn:"ಮಾನ್ಯ 10 ಅಂಕಿಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",te:"సరైన 10 అంకెల నంబర్ నమోదు చేయండి.",hi:"सही 10 अंकों का नंबर दर्ज करें."},
+ err_aadhaar:{ta:"சரியான 12 இலக்க ஆதார் எண்ணை உள்ளிடவும் (அல்லது காலியாக விடவும்).",en:"Enter a valid 12-digit Aadhaar number (or leave it empty).",kn:"ಮಾನ್ಯ 12 ಅಂಕಿಯ ಆಧಾರ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ (ಅಥವಾ ಖಾಲಿ ಬಿಡಿ).",te:"సరైన 12 అంకెల ఆధార్ నంబర్ ఇవ్వండి (లేదా ఖాళీగా వదలండి).",hi:"सही 12 अंकों का आधार नंबर दर्ज करें (या खाली छोड़ दें)।"},
  pay_title:{ta:"கட்டணத்தைச் செலுத்துங்கள்",en:"Complete your payment",kn:"ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",te:"మీ చెల్లింపును పూర్తి చేయండి",hi:"अपना भुगतान पूरा करें"},
  pay_method:{ta:"கட்டண முறையைத் தேர்ந்தெடுக்கவும்",en:"Choose a payment method",kn:"ಪಾವತಿ ವಿಧಾನವನ್ನು ಆಯ್ಕೆಮಾಡಿ",te:"చెల్లింపు విధానాన్ని ఎంచుకోండి",hi:"भुगतान का तरीका चुनें"},
+ snd_stop:{ta:"ஒலியை நிறுத்து",en:"Stop audio",kn:"ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",te:"ఆడియో ఆపండి",hi:"आवाज़ बंद करें"},
+ rcpt_btn:{ta:"📄 ரசீது பதிவிறக்கு (PDF)",en:"📄 Download receipt (PDF)",kn:"📄 ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ (PDF)",te:"📄 రసీదు డౌన్‌లోడ్ (PDF)",hi:"📄 रसीद डाउनलोड करें (PDF)"},
+ rcpt_mail:{ta:"ரசீது அனுப்பப்பட்டது",en:"Receipt sent to",kn:"ರಸೀದಿ ಕಳುಹಿಸಲಾಗಿದೆ",te:"రసీదు పంపబడింది",hi:"रसीद भेजी गई"},
  mail_lbl:{ta:"மின்னஞ்சல்",en:"Email",kn:"ಇಮೇಲ್",te:"ఈమెయిల్",hi:"ईमेल"},
  mail_ok:{ta:"விவரங்கள் அனுப்பப்பட்டன",en:"Details sent",kn:"ವಿವರಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ",te:"వివరాలు పంపబడ్డాయి",hi:"विवरण भेजा गया"},
  mail_fail:{ta:"அனுப்ப முடியவில்லை – WhatsApp-இல் அனுப்புங்கள்",en:"Not sent – please send on WhatsApp",kn:"ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ – WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ",te:"పంపలేకపోయాం – WhatsApp లో పంపండి",hi:"नहीं भेजा जा सका – WhatsApp पर भेजें"},
  demo_badge:{ta:"TEST MODE – உண்மையான பணம் எடுக்கப்படாது",en:"TEST MODE – no real money is charged",kn:"TEST MODE – ನಿಜವಾದ ಹಣ ಕಡಿತವಾಗುವುದಿಲ್ಲ",te:"TEST MODE – నిజమైన డబ్బు తీసుకోబడదు",hi:"TEST MODE – असली पैसा नहीं कटेगा"},
- demo_pay:{ta:"₹6,500 செலுத்து (test)",en:"Pay ₹6,500 (test)",kn:"₹6,500 ಪಾವತಿಸಿ (test)",te:"₹6,500 చెల్లించండి (test)",hi:"₹6,500 भुगतान करें (test)"},
+ demo_pay:{ta:"{amt} செலுத்து (test)",en:"Pay {amt} (test)",kn:"{amt} ಪಾವತಿಸಿ (test)",te:"{amt} చెల్లించండి (test)",hi:"{amt} भुगतान करें (test)"},
  cancel:{ta:"ரத்து செய்",en:"Cancel",kn:"ರದ್ದುಮಾಡಿ",te:"రద్దు చేయండి",hi:"रद्द करें"},
  success_title:{ta:"கட்டணம் வெற்றிகரமாகச் செலுத்தப்பட்டது!",en:"Payment successful!",kn:"ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ!",te:"చెల్లింపు విజయవంతమైంది!",hi:"भुगतान सफल रहा!"},
  success_text:{ta:"நன்றி! உங்கள் பதிவுக் கட்டணம் பெறப்பட்டது.",en:"Thank you! Your registration fee has been received.",kn:"ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನೋಂದಣಿ ಶುಲ್ಕ ಸ್ವೀಕರಿಸಲಾಗಿದೆ.",te:"ధన్యవాదాలు! మీ నమోదు రుసుము అందింది.",hi:"धन्यवाद! आपका पंजीकरण शुल्क प्राप्त हो गया है."},
@@ -509,8 +564,11 @@ const T = {
  pay_id:{ta:"கட்டண எண்",en:"Payment ID",kn:"ಪಾವತಿ ಐಡಿ",te:"చెల్లింపు ID",hi:"भुगतान आईडी"},
  amount:{ta:"தொகை",en:"Amount",kn:"ಮೊತ್ತ",te:"మొత్తం",hi:"राशि"},
  pay_failed:{ta:"கட்டணம் முடிக்கப்படவில்லை. மீண்டும் முயற்சிக்கவும்.",en:"Payment was not completed. Please try again.",kn:"ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",te:"చెల్లింపు పూర్తి కాలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి.",hi:"भुगतान पूरा नहीं हुआ. कृपया फिर से प्रयास करें."},
- phone:{ta:"தொலைபேசி",en:"Phone",kn:"ದೂರವಾಣಿ",te:"ఫోన్",hi:"फ़ोन"},
- addr:{ta:"எண்: 1, விஜயன் நகர், கோசாலை கிராமம், காஞ்சி ரோடு, கிரிவலப்பாதை, திருவண்ணாமலை – 606 604.",en:"No. 1, Vijayan Nagar, Gosalai Village, Kanchi Road, Girivalapathai, Tiruvannamalai – 606 604, Tamil Nadu."},
+ phone:{ta:"கைபேசி",en:"Phone",kn:"ದೂರವಾಣಿ",te:"ఫోన్",hi:"फ़ोन"},
+ mail:{ta:"மின்னஞ்சல்",en:"Email",kn:"ಇಮೇಲ್",te:"ఇమెయిల్",hi:"ईमेल"},
+ reach:{ta:"கைபேசி & மின்னஞ்சல்",en:"Phone & Email",kn:"ದೂರವಾಣಿ & ಇಮೇಲ್",te:"ఫోన్ & ఇమెయిల్",hi:"फ़ोन & ईमेल"},
+ thanks:{ta:"சிவத்தொண்டில் தாங்கள் பங்களித்ததற்கு ஞான சக்தி பீடம் சார்பாக மனமார்ந்த நன்றி!",en:"Heartfelt thanks from Gnana Sakthi Peedam for your contribution to Shiva's service!",kn:"ಶಿವಸೇವೆಯಲ್ಲಿ ನೀವು ನೀಡಿದ ಕೊಡುಗೆಗೆ ಜ್ಞಾನ ಶಕ್ತಿ ಪೀಠದ ಪರವಾಗಿ ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು!",te:"శివసేవలో మీరు అందించిన భాగస్వామ్యానికి జ్ఞాన శక్తి పీఠం తరఫున హృదయపూర్వక ధన్యవాదాలు!",hi:"शिव सेवा में आपके योगदान के लिए ज्ञान शक्ति पीठ की ओर से हार्दिक धन्यवाद!"},
+ addr:{ta:"எண்: 1, விஜயன் நகர், கோசாலை கிராமம், காஞ்சி ரோடு, கிரிவலப்பாதை, திருவண்ணாமலை – 606 604.",en:"No. 1, Vijayan Nagar, Gosalai Village, Kanchi Road, Girivalapathai, Tiruvannamalai – 606 604, Tamil Nadu.",kn:"ಸಂ. 1, ವಿಜಯನ್ ನಗರ, ಗೋಶಾಲೆ ಗ್ರಾಮ, ಕಾಂಚಿ ರಸ್ತೆ, ಗಿರಿವಲಂ ಮಾರ್ಗ, ತಿರುವಣ್ಣಾಮಲೈ – 606 604, ತಮಿಳುನಾಡು.",te:"నం. 1, విజయన్ నగర్, గోశాల గ్రామం, కాంచీ రోడ్, గిరివలం మార్గం, తిరువణ్ణామలై – 606 604, తమిళనాడు.",hi:"नं. 1, विजयन नगर, गोशाला गाँव, कांची रोड, गिरिवलम मार्ग, तिरुवण्णामलै – 606 604, तमिलनाडु।"},
  send_btn:{ta:"WhatsApp-இல் அனுப்ப →",en:"Submit via WhatsApp →",kn:"WhatsApp ಮೂಲಕ ಸಲ್ಲಿಸಿ →",te:"WhatsApp ద్వారా సమర్పించండి →",hi:"WhatsApp से भेजें →"},
  sent_title:{ta:"உங்கள் விவரங்கள் தயார்!",en:"Your details are ready!",kn:"ನಿಮ್ಮ ವಿವರಗಳು ಸಿದ್ಧವಾಗಿವೆ!",te:"మీ వివరాలు సిద్ధంగా ఉన్నాయి!",hi:"आपका विवरण तैयार है!"},
  sent_text:{ta:"நன்றி! உங்கள் பதிவு விவரங்கள் WhatsApp மூலம் பீடத்திற்கு அனுப்பப்படும்.",en:"Thank you! Your registration details will be sent to the Peedam on WhatsApp.",kn:"ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನೋಂದಣಿ ವಿವರಗಳನ್ನು WhatsApp ಮೂಲಕ ಪೀಠಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",te:"ధన్యవాదాలు! మీ నమోదు వివరాలు WhatsApp ద్వారా పీఠానికి పంపబడతాయి.",hi:"धन्यवाद! आपका पंजीकरण विवरण WhatsApp के ज़रिए पीठ को भेजा जाएगा."},
@@ -521,6 +579,83 @@ let lang = 'ta';
 const $ = s => document.querySelector(s);
 const t = k => (T[k] && (T[k][lang] || T[k].en)) || k;
 
+/* ---------- Rasi / Nakshatra dropdowns: [ta, en, kn, te, hi, English name sent with the Tamil one] ---------- */
+const RASI = [
+ ['மேஷம்','Mesha (Aries)','ಮೇಷ','మేషం','मेष','Mesha'],
+ ['ரிஷபம்','Vrishabha (Taurus)','ವೃಷಭ','వృషభం','वृषभ','Vrishabha'],
+ ['மிதுனம்','Mithuna (Gemini)','ಮಿಥುನ','మిథునం','मिथुन','Mithuna'],
+ ['கடகம்','Karka (Cancer)','ಕರ್ಕಾಟಕ','కర్కాటకం','कर्क','Karka'],
+ ['சிம்மம்','Simha (Leo)','ಸಿಂಹ','సింహం','सिंह','Simha'],
+ ['கன்னி','Kanya (Virgo)','ಕನ್ಯಾ','కన్య','कन्या','Kanya'],
+ ['துலாம்','Tula (Libra)','ತುಲಾ','తుల','तुला','Tula'],
+ ['விருச்சிகம்','Vrischika (Scorpio)','ವೃಶ್ಚಿಕ','వృశ్చికం','वृश्चिक','Vrischika'],
+ ['தனுசு','Dhanu (Sagittarius)','ಧನು','ధనుస్సు','धनु','Dhanu'],
+ ['மகரம்','Makara (Capricorn)','ಮಕರ','మకరం','मकर','Makara'],
+ ['கும்பம்','Kumbha (Aquarius)','ಕುಂಭ','కుంభం','कुंभ','Kumbha'],
+ ['மீனம்','Meena (Pisces)','ಮೀನ','మీనం','मीन','Meena']];
+const STARS = [
+ ['அஸ்வினி','Ashwini','ಅಶ್ವಿನಿ','అశ్విని','अश्विनी','Ashwini'],
+ ['பரணி','Bharani','ಭರಣಿ','భరణి','भरणी','Bharani'],
+ ['கார்த்திகை','Krittika','ಕೃತ್ತಿಕಾ','కృత్తిక','कृत्तिका','Krittika'],
+ ['ரோகிணி','Rohini','ರೋಹಿಣಿ','రోహిణి','रोहिणी','Rohini'],
+ ['மிருகசீரிஷம்','Mrigashira','ಮೃಗಶಿರ','మృగశిర','मृगशिरा','Mrigashira'],
+ ['திருவாதிரை','Ardra (Thiruvathirai)','ಆರ್ದ್ರಾ','ఆరుద్ర','आर्द्रा','Ardra'],
+ ['புனர்பூசம்','Punarvasu','ಪುನರ್ವಸು','పునర్వసు','पुनर्वसु','Punarvasu'],
+ ['பூசம்','Pushya (Poosam)','ಪುಷ್ಯ','పుష్యమి','पुष्य','Pushya'],
+ ['ஆயில்யம்','Ashlesha (Ayilyam)','ಆಶ್ಲೇಷ','ఆశ్లేష','आश्लेषा','Ashlesha'],
+ ['மகம்','Magha','ಮಘ','మఘ','मघा','Magha'],
+ ['பூரம்','Purva Phalguni (Pooram)','ಪೂರ್ವ ಫಲ್ಗುಣಿ','పుబ్బ','पूर्वा फाल्गुनी','Purva Phalguni'],
+ ['உத்திரம்','Uttara Phalguni (Uthiram)','ಉತ್ತರ ಫಲ್ಗುಣಿ','ఉత్తర','उत्तरा फाल्गुनी','Uttara Phalguni'],
+ ['அஸ்தம்','Hasta','ಹಸ್ತ','హస్త','हस्त','Hasta'],
+ ['சித்திரை','Chitra','ಚಿತ್ರಾ','చిత్త','चित्रा','Chitra'],
+ ['சுவாதி','Swati','ಸ್ವಾತಿ','స్వాతి','स्वाति','Swati'],
+ ['விசாகம்','Vishakha','ವಿಶಾಖ','విశాఖ','विशाखा','Vishakha'],
+ ['அனுஷம்','Anuradha (Anusham)','ಅನುರಾಧ','అనూరాధ','अनुराधा','Anuradha'],
+ ['கேட்டை','Jyeshtha (Kettai)','ಜ್ಯೇಷ್ಠ','జ్యేష్ఠ','ज्येष्ठा','Jyeshtha'],
+ ['மூலம்','Moola','ಮೂಲ','మూల','मूल','Moola'],
+ ['பூராடம்','Purva Ashadha (Pooradam)','ಪೂರ್ವಾಷಾಢ','పూర్వాషాఢ','पूर्वाषाढ़ा','Purva Ashadha'],
+ ['உத்திராடம்','Uttara Ashadha (Uthiradam)','ಉತ್ತರಾಷಾಢ','ఉత్తరాషాఢ','उत्तराषाढ़ा','Uttara Ashadha'],
+ ['திருவோணம்','Shravana (Thiruvonam)','ಶ್ರವಣ','శ్రవణం','श्रवण','Shravana'],
+ ['அவிட்டம்','Dhanishta (Avittam)','ಧನಿಷ್ಠ','ధనిష్ఠ','धनिष्ठा','Dhanishta'],
+ ['சதயம்','Shatabhisha (Sadhayam)','ಶತಭಿಷ','శతభిషం','शतभिषा','Shatabhisha'],
+ ['பூரட்டாதி','Purva Bhadrapada (Poorattathi)','ಪೂರ್ವಾಭಾದ್ರ','పూర్వాభాద్ర','पूर्वाभाद्रपद','Purva Bhadrapada'],
+ ['உத்திரட்டாதி','Uttara Bhadrapada (Uthirattathi)','ಉತ್ತರಾಭಾದ್ರ','ఉత్తరాభాద్ర','उत्तराभाद्रपद','Uttara Bhadrapada'],
+ ['ரேவதி','Revati','ರೇವತಿ','రేవతి','रेवती','Revati']];
+const astroValue = r => r[0] + ' (' + r[5] + ')';   // what the Trust receives, e.g. "மேஷம் (Mesha)"
+function fillAstro(l){
+  const col = Math.max(0, ['ta','en','kn','te','hi'].indexOf(l));
+  [['#rasiSel', RASI], ['#starSel', STARS]].forEach(([id, list]) => {
+    const s = $(id), keep = s.value;
+    s.innerHTML = '';
+    s.add(new Option(t('opt_pick'), ''));
+    list.forEach(r => s.add(new Option(col === 0 ? r[0] : r[col] + ' · ' + r[0], astroValue(r))));
+    s.value = keep;
+  });
+}
+
+/* ---------- Lingam count -> amount (the server computes the real amount again) ---------- */
+const inr = p => '₹' + (p / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+function priceFor(n){
+  const unit = SETTINGS.unit_paise || 650000, rate = SETTINGS.gst_rate || 0;
+  const sub = n * unit, gst = Math.round(sub * rate / 100);
+  return { count: n, unit, subtotal: sub, gst_rate: rate, gst, total: sub + gst };
+}
+function qtyValue(){
+  const max = SETTINGS.max_lingams || 108, el = $('#qty');
+  let n = parseInt(el.value, 10); if(!(n >= 1)) n = 1; if(n > max) n = max;
+  return n;
+}
+function updatePrice(){
+  const n = qtyValue(), pr = priceFor(n);
+  $('#feeAmt').textContent = inr(pr.unit);
+  $('#qSum').innerHTML = '';
+  const main = document.createElement('div'); main.textContent = inr(pr.unit) + ' × ' + n + ' = ' + inr(pr.total);
+  const sm = document.createElement('small'); sm.textContent = pr.gst ? t('gst_incl').replace('{r}', pr.gst_rate) : t('gst_na');
+  $('#qSum').append(main, sm);
+  const b = $('#payBtn');
+  if(b.dataset.i !== 'send_btn') b.textContent = t(b.dataset.i).replace('{amt}', inr(pr.total));
+}
+
 function setLang(l){
   lang = l;
   document.documentElement.lang = l;
@@ -528,6 +663,8 @@ function setLang(l){
   $('#langSel').value = l;
   renderHero(l);
   renderWhy(l);
+  fillAstro(l);
+  updatePrice();
   try{ localStorage.setItem('gsp_lang', l); }catch(e){}
 }
 
@@ -664,11 +801,114 @@ const WHY = {
   ['hl',"One person may not be able to build a temple alone; but when many come together, a great Siva temple can be created!"],
   ['p',"Come! Let us offer what we can. Let us take part in the Kotilinga temple work. Let us receive the grace of Lord Siva, and leave an everlasting spiritual heritage for our next generation."],
   ['end',"May the service to God we do in our lifetime live on after us!"],
-  ['om',"Om Namah Shivaya! Sivaya Nama!"]]
+  ['om',"Om Namah Shivaya! Sivaya Nama!"]],
+ kn:[
+  ['k',"ಪ್ರಾಚೀನ ರಾಜರು ಶಿವ ದೇವಾಲಯಗಳನ್ನು ಏಕೆ ಕಟ್ಟಿದರು?"],
+  ['h2',"ಮಾನವ ಜನ್ಮದ ಅಂತಿಮ ಗುರಿ – ಶಿವನ ಪಾದಾರವಿಂದ ಮತ್ತು ಮುಕ್ತಿ!"],
+  ['p',"ಈ ಬ್ರಹ್ಮಾಂಡದಲ್ಲಿ ಮನುಷ್ಯ ಹುಟ್ಟುತ್ತಾನೆ, ಬದುಕುತ್ತಾನೆ, ಒಂದು ದಿನ ಈ ದೇಹವನ್ನು ಬಿಟ್ಟು ಹೋಗುತ್ತಾನೆ. ಬದುಕಿರುವಾಗ ಸಂಪತ್ತು, ಆಸ್ತಿ, ಪದವಿ, ಕೀರ್ತಿ, ಅಧಿಕಾರಗಳ ಹಿಂದೆ ಓಡುತ್ತೇವೆ. ಆದರೆ ಮರಣದ ಕ್ಷಣದಲ್ಲಿ ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನೂ ಜೊತೆಗೆ ಕೊಂಡೊಯ್ಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹಾಗಾದರೆ ಮಾನವ ಜನ್ಮದ ನಿಜವಾದ ಉದ್ದೇಶ ಏನು?"],
+  ['p',"ಜನ್ಮಗಳೆಂಬ ಮಹಾಸಾಗರವನ್ನು ದಾಟಿ, ಮತ್ತೆ ಹುಟ್ಟದ ಸ್ಥಿತಿಯನ್ನು ತಲುಪುವುದೇ ಆತ್ಮದ ಅತ್ಯುನ್ನತ ಗುರಿ ಎಂದು ಶೈವ ಧರ್ಮ ಬೋಧಿಸುತ್ತದೆ. ಆ ಸ್ಥಿತಿಯೇ ಮುಕ್ತಿ ಅಥವಾ ಮೋಕ್ಷ."],
+  ['p',"ಶೈವ ನಂಬಿಕೆಯ ಪ್ರಕಾರ, ಜನ್ಮಬಂಧನವನ್ನು ಕತ್ತರಿಸಿ ಆತ್ಮಕ್ಕೆ ಮುಕ್ತಿ ನೀಡುವ ಪರಮಾತ್ಮನೇ ಶಿವ. ಜೀವನದ ಕೊನೆಯಲ್ಲಿ ಶಾಂತ ಮನಸ್ಸಿನಿಂದ ಶಿವನನ್ನು ಸ್ಮರಿಸಿ, ಅವನ ಕೃಪೆಯನ್ನು ಪಡೆದು, ಪುನರ್ಜನ್ಮದ ದುಃಖದಿಂದ ಮುಕ್ತರಾಗುವುದೇ ಶೈವ ಧರ್ಮದ ಅತ್ಯುನ್ನತ ಆಧ್ಯಾತ್ಮಿಕ ತತ್ವ."],
+  ['h3',"ಪ್ರಾಚೀನ ರಾಜರು ಶಿವ ದೇವಾಲಯಗಳನ್ನು ಏಕೆ ಕಟ್ಟಿದರು?"],
+  ['p',"ಚೋಳರು, ಪಾಂಡ್ಯರು, ಪಲ್ಲವರಂತಹ ಪ್ರಾಚೀನ ತಮಿಳು ರಾಜರು ಅಸಂಖ್ಯಾತ ಶಿವ ದೇವಾಲಯಗಳನ್ನು ಕಟ್ಟಿದರು. ಅವರು ಅವುಗಳನ್ನು ಕೇವಲ ಕೀರ್ತಿಗಾಗಿ ಅಥವಾ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಪ್ರದರ್ಶಿಸಲು ಕಟ್ಟಲಿಲ್ಲ. ಶಿವನ ಮೇಲಿನ ಆಳವಾದ ಭಕ್ತಿ, ದೇವರ ಮೇಲಿನ ನಂಬಿಕೆ ಮತ್ತು ದೇವಸೇವೆಯೇ ಮುಖ್ಯ ಕಾರಣಗಳಾಗಿದ್ದವು."],
+  ['p',"ರಾಜರಾಜ ಚೋಳನು ತಂಜಾವೂರಿನ ಬೃಹದೀಶ್ವರ ದೇವಾಲಯವನ್ನು, ರಾಜೇಂದ್ರ ಚೋಳನು ಗಂಗೈಕೊಂಡ ಚೋಳಪುರದ ಶಿವಾಲಯವನ್ನು, ಪಲ್ಲವ ರಾಜ ರಾಜಸಿಂಹನು ಕಾಂಚೀಪುರದ ಕೈಲಾಸನಾಥ ದೇವಾಲಯವನ್ನು ಕಟ್ಟಿದರು. ಪಾಂಡ್ಯ ರಾಜರೂ ಅನೇಕ ಶಿವಾಲಯಗಳ ಬೆಳವಣಿಗೆಗೆ ಮಹತ್ತರ ಕೊಡುಗೆ ನೀಡಿದರು."],
+  ['p',"ತಮ್ಮ ಜೀವಿತಾವಧಿಯ ನಂತರವೂ ಶಿವನ ಪೂಜೆ ಮುಂದುವರಿಯಬೇಕು, ತಲೆಮಾರಿನಿಂದ ತಲೆಮಾರಿಗೆ ಜನರು ದೇವರನ್ನು ಪೂಜಿಸಿ ಅವನ ಕೃಪೆಯನ್ನು ಪಡೆಯಬೇಕು ಎಂದು ಅವರು ಬಯಸಿದರು."],
+  ['p',"ಆ ಕಾಲದಲ್ಲಿ ದೇವಾಲಯ ಕೇವಲ ಪೂಜಾಸ್ಥಳವಾಗಿರಲಿಲ್ಲ. ಅದು ಶಿಕ್ಷಣ, ಕಲೆ, ಸಂಗೀತ, ನೃತ್ಯ, ಶಿಲ್ಪಕಲೆ, ಅನ್ನದಾನ, ಕೃಷಿ, ಜಲಮೂಲಗಳ ಸಂರಕ್ಷಣೆ ಮತ್ತು ಸಾಮಾಜಿಕ ಸಾಮರಸ್ಯದ ಕೇಂದ್ರವೂ ಆಗಿತ್ತು. ಸಾವಿರಾರು ಜನರಿಗೆ ಉದ್ಯೋಗ ಮತ್ತು ಜೀವನೋಪಾಯವನ್ನು ಒದಗಿಸಿತು."],
+  ['h3',"ಶಿವ ದೇವಾಲಯ ಕಟ್ಟುವುದರ ಆಧ್ಯಾತ್ಮಿಕ ಪುಣ್ಯ"],
+  ['p',"ಹಿಂದೂ ಸಂಪ್ರದಾಯದಲ್ಲಿ ಶಿವನಿಗೆ ದೇವಾಲಯ ಕಟ್ಟುವುದು ಅತ್ಯಂತ ಪುಣ್ಯಕಾರ್ಯವೆಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ. ದೇವಾಲಯ ಕಟ್ಟುವುದು ಮಾತ್ರವಲ್ಲ, ನಿತ್ಯ ಪೂಜೆಗಳ ವ್ಯವಸ್ಥೆ, ಹೂದೋಟ ನಿರ್ಮಾಣ, ದೇವಾಲಯದ ಕೊಳ ನಿರ್ಮಾಣ, ಅನ್ನದಾನ, ದೀಪ ಬೆಳಗಿಸುವುದು ಮತ್ತು ದೇವಾಲಯದ ನಿರ್ವಹಣೆ – ಇವೆಲ್ಲವೂ ದೇವಸೇವೆಯಾಗಿ ಗೌರವಿಸಲ್ಪಡುತ್ತವೆ."],
+  ['p',"ತನ್ನ ಸಂಪತ್ತು ಮತ್ತು ಶ್ರಮವನ್ನು ಬಳಸಿ ದೇವರಿಗೆ ದೇವಾಲಯ ಕಟ್ಟಿ, ಅನೇಕ ತಲೆಮಾರುಗಳು ಪೂಜಿಸುವಂತಹ ಸ್ಥಳವನ್ನು ನಿರ್ಮಿಸುವುದು ಉನ್ನತ ಧರ್ಮವಾಗಿದೆ."],
+  ['h3',"ನಮ್ಮಿಂದ ಸ್ವತಃ ಶಿವ ದೇವಾಲಯ ಕಟ್ಟಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ?"],
+  ['p',"ಪ್ರಾಚೀನ ರಾಜರಂತೆ ಇಂದು ಅನೇಕರಿಗೂ ಶಿವನಿಗೆ ದೇವಾಲಯ ಕಟ್ಟುವ ಭಕ್ತಿ ಮತ್ತು ಆಸೆ ಇದೆ. ಆದರೆ ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಒಬ್ಬರೇ ದೊಡ್ಡ ಶಿವ ದೇವಾಲಯ ಕಟ್ಟುವುದು ಆರ್ಥಿಕವಾಗಿ ಸಾಧ್ಯವಿಲ್ಲ."],
+  ['p',"ಹಾಗೆಂದು ನಾವು ದೇವಸೇವೆಯಲ್ಲಿ ಭಾಗವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ ಎಂದರ್ಥವಲ್ಲ."],
+  ['p',"ಒಬ್ಬರೇ ದೇವಾಲಯ ಕಟ್ಟಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೂ, ಅನೇಕರು ಸೇರಿ ಕಟ್ಟುವ ಮಹಾನ್ ಶಿವ ದೇವಾಲಯಕ್ಕೆ ತಮ್ಮಿಂದ ಸಾಧ್ಯವಾದಷ್ಟು ಕೊಡುಗೆ ನೀಡಬಹುದು."],
+  ['p',"ಅದೇ ಉನ್ನತ ಉದ್ದೇಶದಿಂದ, ಅನೇಕ ಕೋಟಿ ಶಿವಲಿಂಗಗಳಿಂದ ಕೂಡಿದ ಕೋಟಿಲಿಂಗ ದೇವಾಲಯ ನಿರ್ಮಾಣದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಎಲ್ಲರನ್ನೂ ಆಹ್ವಾನಿಸುತ್ತೇವೆ."],
+  ['p',"ಒಬ್ಬರು ಸಣ್ಣ ಮೊತ್ತ ನೀಡಬಹುದು; ಇನ್ನೊಬ್ಬರು ದೊಡ್ಡ ಮೊತ್ತ ನೀಡಬಹುದು. ಮತ್ತೊಬ್ಬರು ಕಟ್ಟಡ ಸಾಮಗ್ರಿಗಳನ್ನು ಅಥವಾ ತಮ್ಮ ಶ್ರಮವನ್ನು ನೀಡಬಹುದು. ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮ ಶಕ್ತಿ ಮತ್ತು ಸಾಮರ್ಥ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಈ ಪವಿತ್ರ ಕಾರ್ಯದಲ್ಲಿ ಭಾಗವಹಿಸಬಹುದು."],
+  ['p',"ಅನೇಕರ ಭಕ್ತಿ ಮತ್ತು ಅವರ ಸಣ್ಣ-ದೊಡ್ಡ ಕೊಡುಗೆಗಳು ಒಟ್ಟಾದಾಗ, ಭವ್ಯವಾದ ಶಿವ ದೇವಾಲಯ ಎದ್ದು ನಿಲ್ಲುತ್ತದೆ."],
+  ['p',"ಇದು ಕೇವಲ ಆರ್ಥಿಕ ಸಹಾಯವಲ್ಲ. ನಮ್ಮ ನಂತರದ ಅನೇಕ ತಲೆಮಾರುಗಳು ಶಿವನನ್ನು ಪೂಜಿಸಿ ಅವನ ಕೃಪೆಯನ್ನು ಪಡೆಯಲು ನೆರವಾಗುವ ಉನ್ನತ ದೇವಸೇವೆ ಇದು. ಒಬ್ಬರೇ ದೇವಾಲಯ ಕಟ್ಟಲಾಗದ ಎಲ್ಲರಿಗೂ, ಮಹಾನ್ ಶಿವ ದೇವಾಲಯದ ನಿರ್ಮಾಣದಲ್ಲಿ ಪಾಲುದಾರರಾಗುವ ಅವಕಾಶ ಇದು."],
+  ['h3',"ನಮ್ಮ ಕರ್ತವ್ಯ – ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆ!"],
+  ['p',"ಮನುಷ್ಯ ಸಂಪಾದಿಸಿದ ಸಂಪತ್ತು ಮತ್ತು ಕೂಡಿಟ್ಟ ಆಸ್ತಿ ಅವನ ನಂತರ ಬೇರೆಯವರಿಗೆ ಸೇರುತ್ತದೆ. ಆದರೆ ಅವನು ಮಾಡಿದ ಧರ್ಮ, ದೇವಸೇವೆ ಮತ್ತು ಇತರರಿಗೆ ಮಾಡಿದ ಸಹಾಯವೇ ಅವನ ಬದುಕಿಗೆ ನಿಜವಾದ ಅರ್ಥ ನೀಡುತ್ತವೆ ಎಂದು ನಮ್ಮ ಧಾರ್ಮಿಕ ಪರಂಪರೆ ಹೇಳುತ್ತದೆ."],
+  ['p',"ಪ್ರಾಚೀನ ರಾಜರು ತಮ್ಮ ಕಾಲದಲ್ಲಿ ಶಿವ ದೇವಾಲಯಗಳನ್ನು ಕಟ್ಟಿ, ಸಾವಿರ ವರ್ಷಗಳ ನಂತರವೂ ಜನರು ಪೂಜಿಸುವಂತಹ ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆಯನ್ನು ನಮಗೆ ಬಿಟ್ಟುಹೋದರು."],
+  ['p',"ಅದೇ ರೀತಿ, ನಮ್ಮ ತಲೆಮಾರಿನಲ್ಲೂ ಒಂದು ಮಹಾನ್ ಶಿವ ದೇವಾಲಯ ಎದ್ದು ನಿಲ್ಲಲು ನೆರವಾಗೋಣ. ನಮ್ಮಿಂದ ಸಾಧ್ಯವಾದಷ್ಟು ಕೋಟಿಲಿಂಗ ದೇವಾಲಯದ ಕಾರ್ಯದಲ್ಲಿ ಸೇರಿ, ನಮ್ಮ ನಂತರದ ಅನೇಕ ತಲೆಮಾರುಗಳು ಶಿವನನ್ನು ಪೂಜಿಸುವಂತಹ ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆಯನ್ನು ನಿರ್ಮಿಸೋಣ."],
+  ['q',["ಜನ್ಮ ದೇವರು ನೀಡಿದ ಅವಕಾಶ.","ಜೀವನ ಧರ್ಮ ಮಾಡುವ ಕ್ಷೇತ್ರ.","ಪೂಜೆ ಆತ್ಮವನ್ನು ಉನ್ನತಿಗೇರಿಸುವ ಮಾರ್ಗ.","ಮುಕ್ತಿಯೇ ಆತ್ಮದ ಅತ್ಯುನ್ನತ ಗುರಿ."]],
+  ['hl',"ಒಬ್ಬರಿಂದ ಒಬ್ಬರೇ ದೇವಾಲಯ ಕಟ್ಟಲು ಸಾಧ್ಯವಾಗದಿರಬಹುದು; ಆದರೆ ಅನೇಕರು ಒಟ್ಟಾದಾಗ, ಮಹಾನ್ ಶಿವ ದೇವಾಲಯವನ್ನು ನಿರ್ಮಿಸಬಹುದು!"],
+  ['p',"ಬನ್ನಿ! ನಮ್ಮಿಂದ ಸಾಧ್ಯವಾದ ಕೊಡುಗೆಯನ್ನು ನೀಡೋಣ. ಕೋಟಿಲಿಂಗ ದೇವಾಲಯದ ಕಾರ್ಯದಲ್ಲಿ ಭಾಗವಹಿಸೋಣ. ಶಿವನ ಕೃಪೆಯನ್ನು ಪಡೆದು, ನಮ್ಮ ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಶಾಶ್ವತವಾದ ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆಯನ್ನು ಬಿಟ್ಟುಹೋಗೋಣ."],
+  ['end',"ನಮ್ಮ ಜೀವಿತಾವಧಿಯಲ್ಲಿ ಮಾಡುವ ದೇವಸೇವೆ ನಮ್ಮ ನಂತರವೂ ಉಳಿಯಲಿ!"],
+  ['om',"ಓಂ ನಮಃ ಶಿವಾಯ! ಶಿವಾಯ ನಮಃ!"]],
+ te:[
+  ['k',"ప్రాచీన రాజులు శివాలయాలను ఎందుకు నిర్మించారు?"],
+  ['h2',"మానవ జన్మ అంతిమ లక్ష్యం – శివుని పాదపద్మాలు మరియు ముక్తి!"],
+  ['p',"ఈ విశ్వంలో మనిషి పుడతాడు, జీవిస్తాడు, ఒకరోజు ఈ శరీరాన్ని విడిచి వెళ్తాడు. జీవించి ఉన్నప్పుడు సంపద, ఆస్తి, పదవి, కీర్తి, అధికారం వెనుక పరుగెత్తుతాము. కానీ మరణ సమయంలో వీటిలో దేనినీ వెంట తీసుకెళ్లలేము. అయితే మానవ జన్మ యొక్క నిజమైన ఉద్దేశం ఏమిటి?"],
+  ['p',"జన్మలనే మహాసముద్రాన్ని దాటి, మళ్లీ పుట్టని స్థితిని చేరుకోవడమే ఆత్మ యొక్క అత్యున్నత లక్ష్యమని శైవ మతం బోధిస్తుంది. ఆ స్థితినే ముక్తి లేదా మోక్షం అంటారు."],
+  ['p',"శైవ విశ్వాసం ప్రకారం, జన్మబంధాలను తెంచి ఆత్మకు ముక్తిని ప్రసాదించే పరమాత్మ శివుడే. జీవిత చివరలో ప్రశాంత మనస్సుతో శివుని స్మరించి, ఆయన అనుగ్రహాన్ని పొంది, పునర్జన్మ దుఃఖం నుండి విముక్తి పొందడమే శైవ మతం యొక్క అత్యున్నత ఆధ్యాత్మిక సూత్రం."],
+  ['h3',"ప్రాచీన రాజులు శివాలయాలను ఎందుకు నిర్మించారు?"],
+  ['p',"చోళులు, పాండ్యులు, పల్లవుల వంటి ప్రాచీన తమిళ రాజులు లెక్కలేనన్ని శివాలయాలను నిర్మించారు. వారు వాటిని కేవలం కీర్తి కోసమో, వాస్తుశిల్పాన్ని ప్రదర్శించడానికో నిర్మించలేదు. శివుని పట్ల గాఢమైన భక్తి, దైవ విశ్వాసం మరియు దైవసేవే ప్రధాన కారణాలు."],
+  ['p',"రాజరాజ చోళుడు తంజావూరు బృహదీశ్వరాలయాన్ని, రాజేంద్ర చోళుడు గంగైకొండ చోళపురం శివాలయాన్ని, పల్లవ రాజు రాజసింహుడు కాంచీపురం కైలాసనాథ ఆలయాన్ని నిర్మించారు. పాండ్య రాజులు కూడా అనేక శివాలయాల అభివృద్ధికి ఎంతో తోడ్పడ్డారు."],
+  ['p',"తమ జీవితకాలం తర్వాత కూడా శివారాధన కొనసాగాలని, తరతరాలుగా ప్రజలు దేవుని పూజించి ఆయన అనుగ్రహం పొందాలని వారు కోరుకున్నారు."],
+  ['p',"ఆ రోజుల్లో ఆలయం కేవలం పూజా స్థలం మాత్రమే కాదు. అది విద్య, కళ, సంగీతం, నృత్యం, శిల్పకళ, అన్నదానం, వ్యవసాయం, జలవనరుల సంరక్షణ మరియు సామాజిక సామరస్యానికి కేంద్రంగా కూడా ఉండేది. వేలాది మందికి ఉపాధి మరియు జీవనోపాధిని అందించింది."],
+  ['h3',"శివాలయం నిర్మించడం వల్ల కలిగే ఆధ్యాత్మిక పుణ్యం"],
+  ['p',"హిందూ సంప్రదాయంలో శివునికి ఆలయం నిర్మించడం అత్యంత పుణ్యకార్యంగా భావిస్తారు. ఆలయం నిర్మించడమే కాదు, నిత్య పూజల ఏర్పాటు, పూలతోట నిర్మాణం, ఆలయ కోనేరు నిర్మాణం, అన్నదానం, దీపారాధన మరియు ఆలయ నిర్వహణ – ఇవన్నీ దైవసేవగా గౌరవించబడతాయి."],
+  ['p',"తన సంపదను, శ్రమను ఉపయోగించి దేవునికి ఆలయం నిర్మించి, అనేక తరాలు పూజించే స్థలాన్ని సృష్టించడం ఉన్నతమైన ధర్మం."],
+  ['h3',"మనమే స్వయంగా శివాలయం నిర్మించలేకపోతే?"],
+  ['p',"ప్రాచీన రాజుల వలె నేడు చాలా మందికి కూడా శివునికి ఆలయం నిర్మించాలనే భక్తి, కోరిక ఉన్నాయి. కానీ ప్రతి ఒక్కరికీ ఒంటరిగా పెద్ద శివాలయం నిర్మించడం ఆర్థికంగా సాధ్యం కాదు."],
+  ['p',"అంత మాత్రాన మనం దైవసేవలో పాల్గొనలేమని కాదు."],
+  ['p',"ఒంటరిగా ఆలయం నిర్మించలేకపోయినా, అనేకులు కలిసి నిర్మించే మహా శివాలయానికి తమకు చేతనైనంత సమర్పించవచ్చు."],
+  ['p',"ఆ ఉన్నత ఉద్దేశంతోనే, అనేక కోట్ల శివలింగాలతో కూడిన కోటిలింగ ఆలయ నిర్మాణంలో పాల్గొనమని అందరినీ ఆహ్వానిస్తున్నాము."],
+  ['p',"ఒకరు చిన్న మొత్తం ఇవ్వవచ్చు; మరొకరు పెద్ద మొత్తం ఇవ్వవచ్చు. ఇంకొకరు నిర్మాణ సామగ్రిని లేదా తమ శ్రమను అందించవచ్చు. ప్రతి ఒక్కరూ తమ శక్తి, సామర్థ్యాలకు తగినట్లు ఈ పవిత్ర కార్యంలో పాల్గొనవచ్చు."],
+  ['p',"అనేకుల భక్తి, వారి చిన్న-పెద్ద సమర్పణలు కలిసినప్పుడు, ఒక అద్భుతమైన శివాలయం రూపుదిద్దుకుంటుంది."],
+  ['p',"ఇది కేవలం ఆర్థిక సహాయం కాదు. మన తర్వాత అనేక తరాలు శివుని పూజించి ఆయన అనుగ్రహం పొందడానికి తోడ్పడే ఉన్నతమైన దైవసేవ ఇది. ఒంటరిగా ఆలయం నిర్మించలేని ప్రతి ఒక్కరికీ, మహా శివాలయ నిర్మాణంలో భాగస్వాములయ్యే అవకాశం ఇది."],
+  ['h3',"మన కర్తవ్యం – తర్వాతి తరానికి ఒక ఆధ్యాత్మిక వారసత్వం!"],
+  ['p',"మనిషి సంపాదించిన సంపద, కూడబెట్టిన ఆస్తి అతని తర్వాత ఇతరులకు చెందుతాయి. కానీ అతను చేసిన ధర్మం, దైవసేవ, ఇతరులకు చేసిన సహాయమే అతని జీవితానికి నిజమైన అర్థాన్ని ఇస్తాయని మన మత సంప్రదాయాలు చెబుతాయి."],
+  ['p',"ప్రాచీన రాజులు తమ కాలంలో శివాలయాలను నిర్మించి, వెయ్యేళ్ల తర్వాత కూడా ప్రజలు పూజించే ఆధ్యాత్మిక వారసత్వాన్ని మనకు అందించారు."],
+  ['p',"అదే విధంగా, మన తరంలో కూడా ఒక మహా శివాలయం రూపుదిద్దుకోవడానికి తోడ్పడదాం. మనకు చేతనైనంత కోటిలింగ ఆలయ కార్యంలో చేరి, మన తర్వాత అనేక తరాలు శివుని పూజించే ఆధ్యాత్మిక వారసత్వాన్ని సృష్టిద్దాం."],
+  ['q',["జన్మ దేవుడు ఇచ్చిన అవకాశం.","జీవితం ధర్మం చేయడానికి క్షేత్రం.","పూజ ఆత్మను ఉన్నతం చేసే మార్గం.","ముక్తి ఆత్మ యొక్క అత్యున్నత లక్ష్యం."]],
+  ['hl',"ఒక్కరు ఒంటరిగా ఆలయం నిర్మించలేకపోవచ్చు; కానీ అనేకులు కలిసినప్పుడు, మహా శివాలయాన్ని సృష్టించవచ్చు!"],
+  ['p',"రండి! మనకు చేతనైనంత సమర్పిద్దాం. కోటిలింగ ఆలయ కార్యంలో పాల్గొందాం. శివుని అనుగ్రహాన్ని పొంది, మన తర్వాతి తరానికి శాశ్వతమైన ఆధ్యాత్మిక వారసత్వాన్ని అందిద్దాం."],
+  ['end',"మన జీవితకాలంలో చేసే దైవసేవ మన తర్వాత కూడా నిలిచి ఉండాలి!"],
+  ['om',"ఓం నమః శివాయ! శివాయ నమః!"]],
+ hi:[
+  ['k',"प्राचीन राजाओं ने शिव मंदिर क्यों बनवाए?"],
+  ['h2',"मानव जन्म का अंतिम लक्ष्य – भगवान शिव के चरण और मुक्ति!"],
+  ['p',"इस ब्रह्मांड में मनुष्य जन्म लेता है, जीता है और एक दिन इस शरीर को छोड़ देता है। जीवित रहते हुए हम धन, संपत्ति, पद, यश और सत्ता के पीछे भागते हैं। लेकिन मृत्यु के समय इनमें से कुछ भी साथ नहीं ले जाया जा सकता। तो फिर मानव जन्म का सच्चा उद्देश्य क्या है?"],
+  ['p',"शैव धर्म सिखाता है कि जन्मों के महासागर को पार करके फिर कभी जन्म न लेने की अवस्था तक पहुँचना ही आत्मा का सर्वोच्च लक्ष्य है। उसी अवस्था को मुक्ति या मोक्ष कहा जाता है।"],
+  ['p',"शैव मान्यता के अनुसार, जन्म के बंधनों को काटकर आत्मा को मुक्ति देने वाले परमेश्वर भगवान शिव ही हैं। जीवन के अंत में शांत मन से भगवान शिव का स्मरण करना, उनकी कृपा पाना और पुनर्जन्म के दुःख से मुक्त होना – यही शैव धर्म का सर्वोच्च आध्यात्मिक सिद्धांत है।"],
+  ['h3',"प्राचीन राजाओं ने शिव मंदिर क्यों बनवाए?"],
+  ['p',"चोल, पांड्य और पल्लव जैसे प्राचीन तमिल राजाओं ने अनगिनत शिव मंदिर बनवाए। उन्होंने ये मंदिर केवल यश के लिए या अपनी स्थापत्य कला दिखाने के लिए नहीं बनवाए। भगवान शिव के प्रति गहरी भक्ति, ईश्वर में आस्था और ईश्वर-सेवा ही इसके मुख्य कारण थे।"],
+  ['p',"राजराज चोल ने तंजावुर का बृहदीश्वर मंदिर, राजेंद्र चोल ने गंगैकोंड चोलपुरम का शिव मंदिर और पल्लव राजा राजसिंह ने कांचीपुरम का कैलासनाथ मंदिर बनवाया। पांड्य राजाओं ने भी अनेक शिव मंदिरों के विकास में बड़ा योगदान दिया।"],
+  ['p',"वे चाहते थे कि उनके जीवन के बाद भी भगवान शिव की पूजा चलती रहे, और पीढ़ी दर पीढ़ी लोग ईश्वर की आराधना करके उनकी कृपा प्राप्त करते रहें।"],
+  ['p',"उन दिनों मंदिर केवल पूजा का स्थान नहीं था। वह शिक्षा, कला, संगीत, नृत्य, मूर्तिकला, अन्नदान, कृषि, जलस्रोतों की देखभाल और सामाजिक सद्भाव का केंद्र भी था। उसने हज़ारों लोगों को काम और आजीविका दी।"],
+  ['h3',"शिव मंदिर बनवाने का आध्यात्मिक पुण्य"],
+  ['p',"हिंदू परंपरा में भगवान शिव के लिए मंदिर बनवाना अत्यंत पुण्य का कार्य माना जाता है। केवल मंदिर बनवाना ही नहीं, बल्कि नित्य पूजा की व्यवस्था, फूलों का बगीचा बनाना, मंदिर का सरोवर बनवाना, अन्नदान, दीप जलाना और मंदिर की देखभाल – ये सब भी ईश्वर-सेवा के रूप में सम्मानित हैं।"],
+  ['p',"अपने धन और परिश्रम से ईश्वर के लिए मंदिर बनवाना, और ऐसा स्थान बनाना जहाँ अनेक पीढ़ियाँ पूजा कर सकें, धर्म का एक उच्च रूप है।"],
+  ['h3',"यदि हम स्वयं शिव मंदिर नहीं बनवा सकते तो?"],
+  ['p',"प्राचीन राजाओं की तरह आज भी बहुत से लोगों में भगवान शिव के लिए मंदिर बनवाने की भक्ति और इच्छा है। लेकिन हर व्यक्ति के लिए अकेले एक बड़ा शिव मंदिर बनवाना आर्थिक रूप से संभव नहीं है।"],
+  ['p',"इसका अर्थ यह नहीं कि हम ईश्वर-सेवा में भाग नहीं ले सकते।"],
+  ['p',"भले ही कोई अकेले मंदिर न बनवा सके, वह अनेक लोगों द्वारा मिलकर बनाए जा रहे एक महान शिव मंदिर में अपनी सामर्थ्य के अनुसार योगदान दे सकता है।"],
+  ['p',"इसी पवित्र उद्देश्य से, हम सभी को अनेक करोड़ शिवलिंगों से बने कोटिलिंग मंदिर के निर्माण में भाग लेने के लिए आमंत्रित करते हैं।"],
+  ['p',"कोई छोटी राशि दे सकता है; कोई बड़ी राशि दे सकता है। कोई निर्माण सामग्री या अपना श्रम दे सकता है। हर कोई अपनी शक्ति और क्षमता के अनुसार इस पवित्र कार्य में भाग ले सकता है।"],
+  ['p',"जब अनेक लोगों की भक्ति और उनके छोटे-बड़े योगदान एक साथ मिलते हैं, तब एक भव्य शिव मंदिर खड़ा होता है।"],
+  ['p',"यह केवल आर्थिक सहायता नहीं है। यह एक उत्तम ईश्वर-सेवा है, जो हमारे बाद की अनेक पीढ़ियों को भगवान शिव की पूजा करने और उनकी कृपा पाने में सहायक होगी। जो कोई अकेले मंदिर नहीं बनवा सकता, उसके लिए यह एक महान शिव मंदिर के निर्माण में सहभागी बनने का अवसर है।"],
+  ['h3',"हमारा कर्तव्य – अगली पीढ़ी के लिए एक आध्यात्मिक धरोहर!"],
+  ['p',"मनुष्य जो धन कमाता है और जो संपत्ति जोड़ता है, वह उसके बाद दूसरों की हो जाती है। लेकिन हमारी धार्मिक परंपराएँ कहती हैं कि उसके किए धर्म, उसकी ईश्वर-सेवा और दूसरों को दी गई सहायता ही उसके जीवन को सच्चा अर्थ देती है।"],
+  ['p',"प्राचीन राजाओं ने अपने समय में शिव मंदिर बनवाकर हमें ऐसी आध्यात्मिक धरोहर सौंपी, जहाँ हज़ार वर्ष बाद भी लोग पूजा करते हैं।"],
+  ['p',"उसी प्रकार, आइए हम भी अपनी पीढ़ी में एक महान शिव मंदिर खड़ा करने में सहायता करें। अपनी सामर्थ्य के अनुसार कोटिलिंग मंदिर के कार्य से जुड़ें, और ऐसी आध्यात्मिक धरोहर बनाएँ जहाँ हमारे बाद की अनेक पीढ़ियाँ भगवान शिव की पूजा कर सकें।"],
+  ['q',["जन्म ईश्वर का दिया हुआ अवसर है।","जीवन धर्म करने का क्षेत्र है।","पूजा आत्मा को ऊँचा उठाने का मार्ग है।","मुक्ति आत्मा का सर्वोच्च लक्ष्य है।"]],
+  ['hl',"कोई अकेला व्यक्ति मंदिर न बनवा सके; लेकिन जब अनेक लोग साथ आते हैं, तब एक महान शिव मंदिर बन सकता है!"],
+  ['p',"आइए! हम अपनी सामर्थ्य के अनुसार योगदान दें। कोटिलिंग मंदिर के कार्य में भाग लें। भगवान शिव की कृपा पाएँ, और अपनी अगली पीढ़ी के लिए एक शाश्वत आध्यात्मिक धरोहर छोड़ जाएँ।"],
+  ['end',"हमारे जीवनकाल में की गई ईश्वर-सेवा हमारे बाद भी जीवित रहे!"],
+  ['om',"ॐ नमः शिवाय! शिवाय नमः!"]]
 };
 
 function renderWhy(code){
-  const blocks = WHY[code] || WHY.en, box = $('#whyStory');
+  const src = WHY[code] || WHY.en, box = $('#whyStory');
+  // Join the short paragraphs under each heading (no text removed): up to 3 become one paragraph, more become two.
+  const blocks = [];
+  for(let i = 0; i < src.length;){
+    if(src[i][0] !== 'p'){ blocks.push(src[i++]); continue; }
+    const run = [];
+    while(i < src.length && src[i][0] === 'p') run.push(src[i++][1]);
+    const cut = run.length <= 3 ? run.length : Math.ceil(run.length / 2);
+    blocks.push(['p', run.slice(0, cut).join(' ')]);
+    if(cut < run.length) blocks.push(['p', run.slice(cut).join(' ')]);
+  }
   if(!box) return;
   box.innerHTML = '';
   const add = (tag, cls, text) => {
@@ -704,14 +944,35 @@ function renderHero(code){
 function enter(code){
   clearInterval(cycle);
   setLang(code);
+  playWelcome();   // only here: once, right after the visitor picks a language
   const intro = $('#intro');
   intro.classList.add('open');
   setTimeout(() => { intro.remove(); document.body.classList.remove('locked'); document.body.classList.add('ready'); }, 1500);
 }
+/* ---------- Welcome audio: plays once after the language is chosen (that click allows sound) ---------- */
+const welcome = $('#welcomeAudio'), sndBtn = $('#sndBtn');
+function playWelcome(){
+  if(!welcome) return;
+  welcome.currentTime = 0;
+  welcome.play().then(() => { sndBtn.hidden = false; }).catch(() => {});   // if the browser refuses, the page just stays silent
+}
+welcome.addEventListener('ended', () => { sndBtn.hidden = true; });
+sndBtn.addEventListener('click', () => { welcome.pause(); sndBtn.hidden = true; });
+/* ---------- Full-size picture (dosha-parihara) ---------- */
+const lb = $('#lightbox'), lbImg = $('#lbImg');
+function openLightbox(img){ lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('show'); document.body.style.overflow = 'hidden'; $('#lbClose').focus(); }
+function closeLightbox(){ lb.classList.remove('show'); document.body.style.overflow = ''; if (lbFrom) lbFrom.focus({ preventScroll: true }); }
+let lbFrom = null;
+document.querySelectorAll('.zoomable').forEach(b => b.addEventListener('click', e => { lbFrom = e.currentTarget; openLightbox(lbFrom.querySelector('img')); }));
+$('#lbClose').addEventListener('click', closeLightbox);
+lb.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
+addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('show')) closeLightbox(); });
+
 function fillTestData(){
+  if($('#rasiSel').options.length < 2) fillAstro(lang);
   const f = document.getElementById('regForm').elements;
-  const d = { name: 'Ramesh Kumar', phone: '9876543210', address: '12, Car Street, Tiruvannamalai - 606601', email: 'ramesh.test@gmail.com',
-              special_date: '1985-04-14', rasi: 'மேஷம்', star: 'அஸ்வினி', gotra: 'சிவ கோத்திரம்', referrer: 'Yasir' };
+  const d = { name: 'Ramesh Kumar', phone: '9876543210', address: '12, Car Street, Tiruvannamalai - 606601', email: '',   // left empty: type your own mail to get the test receipt (a made-up Gmail could be a real person's)
+              special_date: '1985-04-14', rasi: 'மேஷம் (Mesha)', star: 'அஸ்வினி (Ashwini)', gotra: 'சிவ கோத்திரம்', aadhaar: '2345 6789 0124', referrer: 'Yasir' };
   Object.entries(d).forEach(([k, v]) => { if(f[k]) f[k].value = v; });
   f.consent.checked = true;
 }
@@ -719,6 +980,8 @@ fetch(CONFIG.API_BASE + 'settings.php', {cache: 'no-store'})
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(st => {
     SETTINGS = st;
+    $('#qty').max = st.max_lingams || 108;
+    updatePrice();
     if(!st.payment_enabled){ $('#payBtn').dataset.i = 'send_btn'; $('#payBtn').textContent = t('send_btn'); $('#secureNote').hidden = true; }
     if(st.test_prefill) fillTestData();
   })
@@ -754,12 +1017,30 @@ const form = $('#regForm');
 
 function toast(msg){ const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3500); }
 
+// Aadhaar: 12 digits, first digit 2-9, Verhoeff checksum (same check as the server).
+function aadhaarValid(n){
+  if(!/^[2-9]\d{11}$/.test(n)) return false;
+  const d = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+  const p = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+  let c = 0; [...n].reverse().forEach((ch, i) => { c = d[c][p[i % 8][+ch]]; });
+  return c === 0;
+}
+// Show the number as XXXX XXXX XXXX while typing.
+$('#aadhaar').addEventListener('input', e => { const v = e.target.value.replace(/\D/g, '').slice(0, 12); e.target.value = v.replace(/(\d{4})(?=\d)/g, '$1 '); });
+
+$('#qty').addEventListener('input', updatePrice);
+$('#qty').addEventListener('change', () => { $('#qty').value = qtyValue(); updatePrice(); });
+$('#qMinus').addEventListener('click', () => { $('#qty').value = Math.max(1, qtyValue() - 1); updatePrice(); });
+$('#qPlus').addEventListener('click', () => { $('#qty').value = Math.min(SETTINGS.max_lingams || 108, qtyValue() + 1); updatePrice(); });
+
 form.addEventListener('submit', e => {
   e.preventDefault();
   const fd = new FormData(form);
   const digits = String(fd.get('phone') || '').replace(/\D/g, '');
   if(!form.checkValidity()){ form.reportValidity(); toast(t('err_fill')); return; }
   if(digits.length < 10){ toast(t('err_phone')); $('#phone').focus(); return; }
+  const aad = String(fd.get('aadhaar') || '').replace(/\D/g, '');
+  if(aad && !aadhaarValid(aad)){ toast(t('err_aadhaar')); $('#aadhaar').focus(); return; }
   data = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
   startPayment();
 });
@@ -783,6 +1064,227 @@ function loadRazorpay(){
   });
 }
 
+/* ---------- Receipt PDF (made in the browser, so Tamil text is drawn correctly; mailed by complete.php) ---------- */
+const RCPT_HEAD = new Image(); RCPT_HEAD.src = 'assets/receipt-head.webp?v=5';
+let lastReceipt = null;   // { blob, name } for the download button
+
+function rupeesInWords(n){
+  const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : '');
+  const three = x => (x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : '');
+  if(!n) return 'Zero';
+  const parts = [];
+  const cr = Math.floor(n / 1e7), lk = Math.floor(n / 1e5) % 100, th = Math.floor(n / 1e3) % 100, rest = n % 1000;
+  if(cr) parts.push(three(cr) + ' Crore');
+  if(lk) parts.push(two(lk) + ' Lakh');
+  if(th) parts.push(two(th) + ' Thousand');
+  if(rest) parts.push(three(rest));
+  return parts.join(' ');
+}
+
+// One-page A4 PDF holding a JPEG (no library needed).
+function jpegToPdf(jpegBytes, w, h){
+  const enc = s => new TextEncoder().encode(s);
+  const chunks = [], offs = []; let len = 0;
+  const put = c => { const u = typeof c === 'string' ? enc(c) : c; chunks.push(u); len += u.length; };
+  const content = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const objs = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>',
+    null,
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`
+  ];
+  objs.forEach((o, i) => {
+    offs.push(len);
+    put(`${i + 1} 0 obj\n`);
+    if(o === null){
+      put(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      put(jpegBytes); put('\nendstream');
+    } else put(o);
+    put('\nendobj\n');
+  });
+  const xref = len;
+  put(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  put(`trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  const out = new Uint8Array(len); let p = 0;
+  chunks.forEach(c => { out.set(c, p); p += c.length; });
+  return out;
+}
+
+async function buildReceiptPdf(f, res){
+  const paymentId = res.payment_id, isTest = !!res.test;
+  const count = Math.max(1, +res.count || 1);
+  const pr = res.price || { unit: res.amount / count, subtotal: res.amount, gst_rate: 0, gst: 0, total: res.amount };
+  const amountPaise = pr.total;
+  const W = 1132, H = 1601, S = 1.5;                       // A4 shape; drawn 1.5x for sharp text
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+  let g = cv.getContext('2d'); g.scale(S, S);   // 'let': the layout is first measured on a scratch canvas
+  const FONT = '"Nirmala UI","Noto Sans Tamil","Latha",sans-serif';
+  const font = (px, w = 700) => { g.font = `${w} ${px}px ${FONT}`; };
+  const NAVY = '#1d2a5c', RED = '#c8102e', GREY = '#555d80';
+  const wrap = (text, max) => {
+    const words = String(text).split(/\s+/), lines = []; let cur = '';
+    words.forEach(wd => { const t2 = cur ? cur + ' ' + wd : wd; if(g.measureText(t2).width > max && cur){ lines.push(cur); cur = wd; } else cur = t2; });
+    if(cur) lines.push(cur); return lines;
+  };
+  const rrect = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
+
+  if(!RCPT_HEAD.complete) await new Promise(r => { RCPT_HEAD.onload = RCPT_HEAD.onerror = r; });
+  try{ await document.fonts.ready; }catch(e){}
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  if(RCPT_HEAD.naturalWidth) g.drawImage(RCPT_HEAD, 0, 0, W, W * RCPT_HEAD.naturalHeight / RCPT_HEAD.naturalWidth);
+
+  // Watermark for test payments
+  if(isTest){ g.save(); g.translate(W / 2, H / 2); g.rotate(-0.42); font(150, 900); g.fillStyle = 'rgba(200,16,46,.08)'; g.textAlign = 'center'; g.fillText('TEST', 0, 40); g.restore(); }
+
+  // Everything between the letterhead and the footer. Drawn once on a scratch canvas to measure it; if it is
+  // taller than the page (long address, many fields) it is drawn a little smaller so it always fits on one page.
+  const TOP = 316, rno = res.receipt_no || String(paymentId);
+  const drawBody = () => {
+  // Title
+  let y = TOP;
+  font(36); const title = 'நன்கொடை ரசீது', tw = g.measureText(title).width + 76;
+  g.fillStyle = RED; rrect((W - tw) / 2, y, tw, 60, 30); g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, W / 2, y + 31);
+  if(isTest){ font(20, 800); g.fillStyle = RED; g.fillText('TEST PAYMENT', W / 2 + tw / 2 + 100, y + 31); }
+  g.textBaseline = 'alphabetic';
+
+  // Receipt number and date (IST)
+  y += 112;
+  const date = res.date || new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata' }).replace(/\//g, '-');
+  font(25); g.textAlign = 'left'; g.fillStyle = NAVY; g.fillText('ரசீது எண் : ', 60, y);
+  g.fillStyle = RED; g.fillText(rno, 60 + g.measureText('ரசீது எண் : ').width, y);
+  g.textAlign = 'right'; g.fillText(date, W - 60, y); const dw = g.measureText(date).width;
+  g.fillStyle = NAVY; g.fillText('தேதி : ', W - 60 - dw, y);
+
+  // Devotee details (only what was filled in)
+  const aad = f.aadhaar ? 'XXXX XXXX ' + String(f.aadhaar).replace(/\D/g, '').slice(-4) : '';
+  const dateLbl = f.date_type === 'Wedding date' ? 'திருமண தேதி' : 'பிறந்த தேதி';
+  const dmy = f.special_date ? f.special_date.split('-').reverse().join('-') : '';
+  const rows = [['பெயர்', f.name], ['முகவரி', f.address], ['கைபேசி', f.phone], ['மின்னஞ்சல்', f.email], [dateLbl, dmy],
+                ['ராசி / நட்சத்திரம்', [f.rasi, f.star].filter(Boolean).join(' / ')], ['கோத்திரம்', f.gotra], ['ஆதார் எண்', aad]]
+               .filter(([, v]) => v && String(v).trim());
+  y += 22; g.textAlign = 'left';
+  rows.forEach(([k, v]) => {
+    font(24, 700); const lines = wrap(v, 660);
+    y += 33;
+    g.fillStyle = GREY; g.fillText(k, 66, y); g.fillText(':', 362, y);
+    g.fillStyle = '#14204d'; lines.forEach((ln, i) => g.fillText(ln, 392, y + i * 34));
+    y += (lines.length - 1) * 34 + 10;
+    g.strokeStyle = '#9aa3c7'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(60, y); g.lineTo(W - 60, y); g.stroke(); g.setLineDash([]);
+  });
+
+  // Item table: description | count | rate | amount, then (only if the Trust charges GST) GST, then the total paid
+  const money = p => (p / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = v => (+v).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + '%';
+  y += 26; const tx = 60, tW = W - 120, top = y;
+  const cQty = tx + tW - 385, cRate = tx + tW - 180, cAmt = tx + tW - 14;
+  g.fillStyle = NAVY; g.fillRect(tx, y, tW, 50);
+  font(20); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText('விவரம்', tx + 14, y + 33);
+  g.textAlign = 'center'; g.fillText('எண்ணிக்கை', cQty, y + 33);
+  g.textAlign = 'right'; g.fillText('விலை (₹)', cRate, y + 33); g.fillText('தொகை (₹)', cAmt, y + 33);
+  y += 50; font(19); g.fillStyle = NAVY; g.textAlign = 'left';
+  const desc = wrap('தியானலிங்கம் பதிவு – கோடி லிங்கத் திருப்பணி', 560);
+  desc.forEach((ln, k) => g.fillText(ln, tx + 14, y + 40 + k * 32));
+  g.textAlign = 'center'; g.fillText(String(count), cQty, y + 40);
+  g.textAlign = 'right'; g.fillText(money(pr.unit), cRate, y + 40); g.fillText(money(pr.subtotal), cAmt, y + 40);
+  y += 30 + desc.length * 32;
+  const line = (yy, c = '#9aa3c7') => { g.strokeStyle = c; g.beginPath(); g.moveTo(tx, yy); g.lineTo(tx + tW, yy); g.stroke(); };
+  line(y);
+  if(pr.gst > 0){
+    const sumRow = (label, val, sub) => {
+      font(21, 700); g.fillStyle = GREY; g.textAlign = 'left'; g.fillText(label, tx + 14, y + 34);
+      if(sub){ const lw = g.measureText(label).width; font(17, 600); g.fillText(sub, tx + 24 + lw, y + 34); }
+      font(21, 700); g.fillStyle = NAVY; g.textAlign = 'right'; g.fillText(val, cAmt, y + 34);
+      y += 48; line(y);
+    };
+    sumRow('துணைத் தொகை (Sub Total)', money(pr.subtotal), '₹' + money(pr.unit) + ' × ' + count);
+    sumRow('GST (' + pct(pr.gst_rate) + ')', money(pr.gst), SETTINGS.gstin ? 'GSTIN: ' + SETTINGS.gstin : '');
+  }
+  g.fillStyle = '#fff3c4'; g.fillRect(tx, y, tW, 56);
+  font(26); g.fillStyle = RED; g.textAlign = 'left'; g.fillText('மொத்தம் (செலுத்திய தொகை)', tx + 14, y + 38); { const lw = g.measureText('மொத்தம் (செலுத்திய தொகை)').width; font(16, 700); g.fillStyle = '#0b7a3b'; g.fillText('GST, Razorpay கட்டணம் அனைத்தும் உட்பட', tx + 26 + lw, y + 37); font(26); g.fillStyle = RED; }
+  g.textAlign = 'right'; g.fillText('₹ ' + money(pr.total), cAmt, y + 38);
+  y += 56;
+  g.strokeStyle = NAVY; g.lineWidth = 2; g.strokeRect(tx, top, tW, y - top); g.lineWidth = 1;
+
+  // Amount in words
+  y += 38; g.textAlign = 'left'; font(22); g.fillStyle = NAVY; g.fillText('தொகை எழுத்தில் : ', 60, y);
+  g.fillStyle = RED; g.fillText('Rupees ' + rupeesInWords(Math.round(amountPaise / 100)) + ' Only', 60 + g.measureText('தொகை எழுத்தில் : ').width, y, tW - g.measureText('தொகை எழுத்தில் : ').width);
+
+  // Payment: method · transaction id · status, in one strip
+  y += 18; g.fillStyle = '#f6f8ff'; rrect(tx, y, tW, 46, 10); g.fill(); g.strokeStyle = '#9aa3c7'; g.stroke();
+  { const seg = (x, end, k, v, c) => { font(16, 700); g.fillStyle = GREY; g.textAlign = 'left'; g.fillText(k, x, y + 30); const kw = g.measureText(k).width + 6;
+      font(18, 800); g.fillStyle = c; g.fillText(v, x + kw, y + 30, end - x - kw); };
+    const s1 = tx + 14, s2 = tx + 374, s3 = tx + 796, se = tx + tW - 12;
+    seg(s1, s2 - 16, 'செலுத்திய முறை :', 'ஆன்லைன் (' + (res.method && res.method !== 'razorpay' ? String(res.method).toUpperCase() : 'Razorpay') + ')', NAVY);
+    seg(s2, s3 - 16, 'பரிவர்த்தனை எண் :', String(paymentId), NAVY);
+    seg(s3, se, 'நிலை :', '✔ பெறப்பட்டது', '#0b7a3b'); }
+  y += 46;
+
+  // Razorpay charges: how the amount paid is split (the donor pays only the total above)
+  const fz = pr.fees;
+  if(fz){
+    y += 18; const fTop = y, MAROON = '#7a1b22';
+    g.fillStyle = MAROON; g.fillRect(tx, y, tW, 42);
+    font(21, 800); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText('Razorpay பரிவர்த்தனை – கட்டண விவரம்', tx + 14, y + 29);
+    font(16, 600); g.textAlign = 'right'; g.fillText('Payment gateway charges', tx + tW - 14, y + 28);
+    y += 42;
+    const half = tW / 2;
+    const cell = (x, yy, k, v, color) => {
+      font(18, 600); g.fillStyle = GREY; g.textAlign = 'left'; g.fillText(k, x + 14, yy, half - 150);
+      font(20, 800); g.fillStyle = color || NAVY; g.textAlign = 'right'; g.fillText('₹' + money(v), x + half - 14, yy);
+    };
+    const L = [['பரிவர்த்தனைத் தொகை', pr.total], ['1. Razorpay சேவைக் கட்டணம் (' + pct(fz.fee_pct) + ')', fz.fee], ['2. சேவைக் கட்டணத்தின் மீது GST (' + pct(fz.fee_gst_pct) + ')', fz.fee_gst]];
+    const R = [['3. CGST (' + pct(fz.fee_gst_pct / 2) + ')', fz.cgst], ['4. SGST (' + pct(fz.fee_gst_pct / 2) + ')', fz.sgst], ['மொத்தக் கட்டணம் (1 + 2)', fz.fee_total, RED]];
+    for(let k = 0; k < 3; k++){ const yy = y + 30 + k * 35; cell(tx, yy, ...L[k]); cell(tx + half, yy, ...R[k]); if(k < 2) { g.strokeStyle = '#ecdccc'; g.setLineDash([2, 4]); line(yy + 12, '#e6d3bf'); g.setLineDash([]); } }
+    g.strokeStyle = '#e6d3bf'; g.beginPath(); g.moveTo(tx + half, y + 6); g.lineTo(tx + half, y + 110); g.stroke();
+    y += 116;
+    g.fillStyle = '#e8f6ee'; g.fillRect(tx, y, tW, 46); line(y, '#bfe3cd');
+    font(20, 800); g.fillStyle = '#0b7a3b'; g.textAlign = 'left'; g.fillText('கட்டணங்களைக் கழித்த பிறகு கிடைக்கும் நிகரத் தொகை', tx + 14, y + 30, tW - 220);
+    font(22, 800); g.textAlign = 'right'; g.fillText('₹' + money(fz.net), tx + tW - 14, y + 31);
+    y += 46;
+    g.strokeStyle = MAROON; g.lineWidth = 2; g.strokeRect(tx, fTop, tW, y - fTop); g.lineWidth = 1;
+    font(16, 600); g.fillStyle = GREY; g.textAlign = 'left';
+    const note = wrap('குறிப்பு: GST என்பது ₹' + money(pr.total) + ' தொகையின் மீது அல்ல; Razorpay சேவைக் கட்டணமான ₹' + money(fz.fee) + ' மீது மட்டுமே '
+      + pct(fz.fee_gst_pct) + ' கணக்கிடப்படுகிறது. GST, கட்டணங்கள் அனைத்தும் ₹' + money(pr.total) + ' தொகைக்குள்ளேயே அடங்கும்; கூடுதலாக எதுவும் வசூலிக்கப்படவில்லை.', tW);
+    note.forEach((ln, k) => g.fillText(ln, tx, y + 26 + k * 22));
+    y += 26 + (note.length - 1) * 22;
+  }
+
+  // Thanks + seal
+  y += 52; font(25); g.fillStyle = RED;
+  g.fillText('சிவத்தொண்டில் தாங்கள் பங்களித்ததற்கு', 60, y);
+  g.fillText('மனமார்ந்த நன்றி!', 60, y + 38);
+  font(21, 600); g.fillStyle = NAVY; g.fillText('ஓம் நமசிவாய', 60, y + 80);
+  const sx = W - 200, sy = y + 14;
+  g.save(); g.translate(sx, sy); g.rotate(-0.2); g.strokeStyle = '#1d4bb8'; g.lineWidth = 3;
+  g.beginPath(); g.arc(0, 0, 78, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#1d4bb8'; g.textAlign = 'center'; font(13); g.fillText('ஞான சக்தி பீடம்', 0, -24); font(30); g.fillText('ॐ', 0, 13); font(12); g.fillText('திருவண்ணாமலை', 0, 40);
+  g.restore(); g.lineWidth = 1;
+  return sy + 82;   // bottom of the seal
+  };
+  const real = g, scratch = document.createElement('canvas'); scratch.width = cv.width; scratch.height = cv.height;
+  g = scratch.getContext('2d'); g.scale(S, S);
+  const need = drawBody() - TOP, room = H - 84 - TOP, fit = Math.min(1, room / need);
+  g = real; g.save();
+  if(fit < 1){ g.translate(W / 2, TOP); g.scale(fit, fit); g.translate(-W / 2, -TOP); }
+  drawBody(); g.restore(); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+
+  // Footer note
+  g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); g.moveTo(60, H - 70); g.lineTo(W - 60, H - 70); g.stroke();
+  font(18, 600); g.fillStyle = GREY; g.textAlign = 'center';
+  g.fillText(isTest ? 'TEST PAYMENT – இது சோதனை ரசீது மட்டுமே · This is not a real receipt'
+                    : 'இது கணினியால் உருவாக்கப்பட்ட ரசீது; கையொப்பம் தேவையில்லை · Computer-generated receipt, no signature needed', W / 2, H - 36, W - 120);
+
+  const jpg = Uint8Array.from(atob(cv.toDataURL('image/jpeg', 0.88).split(',')[1]), ch => ch.charCodeAt(0));
+  const pdf = jpegToPdf(jpg, cv.width, cv.height);
+  let bin = ''; for(let i = 0; i < pdf.length; i += 0x8000) bin += String.fromCharCode.apply(null, pdf.subarray(i, i + 0x8000));
+  return { b64: btoa(bin), blob: new Blob([pdf], { type: 'application/pdf' }), name: 'GSP-Receipt-' + rno + '.pdf' };
+}
+
 async function startPayment(){
   busy(true);
   try{
@@ -800,7 +1302,24 @@ async function startPayment(){
       prefill: { name: data.name, email: data.email || '', contact: (d => d.length === 10 ? '+91' + d : '+' + d)(data.phone.replace(/\D/g, '')) },
       theme: { color: '#701c22' },
       handler: async r => {
-        try{ done(await api('complete.php', { form: data, lang: langName(), ...r })); }
+        try{
+          lastReceipt = null;
+          // 1) verify the payment and get the receipt number(s) from the server
+          const res = await api('complete.php', { form: data, lang: langName(), ...r });
+          // 2) make the receipt PDF with that number, count and price
+          try{ lastReceipt = await buildReceiptPdf(data, res); }
+          catch(e){ console.warn('receipt pdf', e); }   // the mail still goes without the PDF
+          // 3) mail it (admin + customer)
+          if(res.mail_pending){
+            const sig = { razorpay_order_id: r.razorpay_order_id, razorpay_payment_id: r.razorpay_payment_id, razorpay_signature: r.razorpay_signature };
+            try{ Object.assign(res, await api('send-receipt.php', { ...sig, receipt_pdf: lastReceipt ? lastReceipt.b64 : '' })); }
+            catch(e){
+              console.warn('send-receipt', e);   // e.g. PDF too large: send once more without it
+              try{ Object.assign(res, await api('send-receipt.php', sig)); } catch(e2){ res.mail_sent = false; }
+            }
+          }
+          done(res);
+        }
         catch(err){ fail(err); }
       },
       modal: { ondismiss: () => toast(t('pay_failed')) }
@@ -816,8 +1335,13 @@ function done(res){
   const link = res.wa_link;
   const dl = $('#okDetails'); dl.innerHTML = '';
   const rows = [[t('f_name'), data.name], [t('f_phone'), data.phone]];
-  if(res.paid) rows.push([t('amount'), '₹' + (res.amount / 100).toLocaleString('en-IN')], [t('pay_id'), res.payment_id]);
+  if(res.paid){
+    if(res.receipt_no) rows.push([t('rcpt_no'), res.receipt_no]);
+    if(res.count) rows.push([t('f_count'), String(res.count)]);
+    rows.push([t('amount'), '₹' + (res.amount / 100).toLocaleString('en-IN')], [t('pay_id'), res.payment_id]);
+  }
   if(res.mail_sent !== undefined) rows.push([t('mail_lbl'), res.mail_sent ? '✓ ' + t('mail_ok') : t('mail_fail')]);
+  if(res.customer_mail_sent !== undefined) rows.push([t('rcpt_mail'), res.customer_mail_sent ? '✓ ' + data.email : t('mail_fail')]);
   const okT = $('#okTitle'), okP = $('#okText');
   okT.dataset.i = res.paid ? 'success_title' : 'sent_title'; okT.textContent = t(okT.dataset.i);
   okP.dataset.i = res.paid ? 'success_text' : 'sent_text'; okP.textContent = t(okP.dataset.i);
@@ -826,11 +1350,18 @@ function done(res){
     dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
   });
   $('#okTest').hidden = !res.test;
+  const rb = $('#rcptBtn');
+  if(res.paid && lastReceipt){
+    if(rb.href.startsWith('blob:')) URL.revokeObjectURL(rb.href);
+    rb.href = URL.createObjectURL(lastReceipt.blob); rb.download = lastReceipt.name; rb.hidden = false;
+    rb.onclick = () => clearInterval(timer);   // stay on the page while the PDF downloads
+  } else rb.hidden = true;
   const wa = $('#waBtn'); wa.href = link;
   wa.onclick = () => clearInterval(timer);
   const ok = $('#okModal'); ok.classList.remove('show'); void ok.offsetWidth; ok.classList.add('show');
   form.reset();
   if(SETTINGS.test_prefill) fillTestData();
+  updatePrice();
 
   let n = 5; const c = $('#count');
   c.textContent = t('wa_auto').replace('{n}', n);

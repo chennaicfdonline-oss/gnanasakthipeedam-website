@@ -35,8 +35,9 @@ function mail_list(string $csv): array
 /**
  * Send one e-mail over SMTP. Returns '' on success, or an error message (never throws).
  * $to: list of addresses. $text: plain-text body. $html: optional HTML body.
+ * $files: optional attachments, each ['name' => 'x.pdf', 'type' => 'application/pdf', 'data' => raw bytes].
  */
-function smtp_send(array $to, string $subject, string $text, string $html = '', string $replyTo = ''): string
+function smtp_send(array $to, string $subject, string $text, string $html = '', string $replyTo = '', array $files = []): string
 {
     $host   = env('SMTP_HOST', 'smtp.gmail.com');
     $port   = (int) env('SMTP_PORT', '465');
@@ -68,8 +69,16 @@ function smtp_send(array $to, string $subject, string $text, string $html = '', 
         }
         return [(int) substr($data, 0, 3), trim($data)];
     };
-    $cmd = function (string $c, array $ok) use ($fp, $read): string {
-        if ($c !== '') fwrite($fp, $c . "\r\n");
+    // Write everything: on TLS sockets one fwrite() can send only part of a big message (e.g. with a PDF).
+    $write = function (string $s) use ($fp): void {
+        while ($s !== '') {
+            $n = fwrite($fp, $s);
+            if ($n === false || $n === 0) return;
+            $s = substr($s, $n);
+        }
+    };
+    $cmd = function (string $c, array $ok) use ($write, $read): string {
+        if ($c !== '') $write($c . "\r\n");
         [$code, $msg] = $read();
         $GLOBALS['MAIL_LAST_REPLY'] = $msg;   // last server reply, e.g. Gmail's "250 2.0.0 OK ... gsmtp"
         return in_array($code, $ok, true) ? '' : ($msg !== '' ? $msg : 'No reply from server');
@@ -107,18 +116,98 @@ function smtp_send(array $to, string $subject, string $text, string $html = '', 
 
     if ($html !== '') {
         $b = 'b' . bin2hex(random_bytes(8));
-        $headers[] = "Content-Type: multipart/alternative; boundary=\"$b\"";
-        $body = "--$b\r\n" . $part('text/plain', $text) . "\r\n--$b\r\n" . $part('text/html', $html) . "\r\n--$b--";
+        $content = "Content-Type: multipart/alternative; boundary=\"$b\"\r\n\r\n"
+                 . "--$b\r\n" . $part('text/plain', $text) . "\r\n--$b\r\n" . $part('text/html', $html) . "\r\n--$b--";
     } else {
-        $parts = explode("\r\n\r\n", $part('text/plain', $text), 2);
-        $headers = array_merge($headers, explode("\r\n", $parts[0]));
-        $body = $parts[1];
+        $content = $part('text/plain', $text);
     }
+    // Attachments: wrap the text/HTML in multipart/mixed and add each file as base64.
+    if ($files) {
+        $m = 'm' . bin2hex(random_bytes(8));
+        $mixed = "--$m\r\n" . $content;
+        foreach ($files as $f) {
+            $name = preg_replace('/[^A-Za-z0-9._-]/', '_', (string) ($f['name'] ?? 'file.bin'));
+            $type = preg_match('#^[a-z]+/[a-z0-9.+-]+$#', (string) ($f['type'] ?? '')) ? $f['type'] : 'application/octet-stream';
+            $mixed .= "\r\n--$m\r\nContent-Type: $type; name=\"$name\"\r\nContent-Transfer-Encoding: base64\r\n"
+                    . "Content-Disposition: attachment; filename=\"$name\"\r\n\r\n"
+                    . rtrim(chunk_split(base64_encode((string) ($f['data'] ?? '')), 76, "\r\n"));
+        }
+        $content = "Content-Type: multipart/mixed; boundary=\"$m\"\r\n\r\n" . $mixed . "\r\n--$m--";
+    }
+    [$partHead, $body] = explode("\r\n\r\n", $content, 2);
+    $headers = array_merge($headers, explode("\r\n", $partHead));
 
     $err = $cmd(implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.", [250]);
     $accepted = $GLOBALS['MAIL_LAST_REPLY'] ?? '';
-    fwrite($fp, "QUIT\r\n");
+    $write("QUIT\r\n");
     $GLOBALS['MAIL_LAST_REPLY'] = $accepted;
     fclose($fp);
     return $err === '' ? '' : 'SMTP: ' . $err;
+}
+
+/**
+ * Registration mails: the details to the Trust (MAIL_TO) and a thank-you copy to the customer.
+ * $lines: the registration lines (same as the WhatsApp text). $files: optional attachments (the receipt PDF).
+ * Returns mail_sent / customer_mail_sent flags. Never throws: problems are logged.
+ */
+function send_registration_mails(array $lines, array $form, array $result, array $files = []): array
+{
+    if (!env_bool('MAIL_ENABLED', false)) return [];
+    $out = ['receipt_pdf' => (bool) $files];
+    $trust  = env('TRUST_NAME', 'Gnana Sakthi Peedam');
+    $isTest = !empty($result['test']);
+
+    $text   = str_replace('*', '', implode("\n", $lines));
+    $rows   = '';
+    foreach ($lines as $i => $l) {
+        if ($i > 0 && preg_match('/^\*(.+)\*$/', $l, $h)) {   // a section heading, e.g. the Razorpay charges
+            $rows .= '<tr><td colspan="2" style="padding:14px 12px 6px;color:#7a1b22;font-weight:bold;border-bottom:2px solid #7a1b22">'
+                   . htmlspecialchars($h[1]) . '</td></tr>';
+            continue;
+        }
+        if (strpos($l, ': ') === false) continue;
+        [$k, $v] = explode(': ', $l, 2);
+        $pad = strlen($k) - strlen(ltrim($k)) > 0 ? '28px' : '12px';   // indented sub-rows (CGST / SGST)
+        if ($k === 'Note') { $rows .= '<tr><td colspan="2" style="padding:8px 12px;color:#666;font-size:12px">Note: ' . htmlspecialchars($v) . '</td></tr>'; continue; }
+        $rows .= '<tr><td style="padding:6px 12px 6px ' . $pad . ';color:#666;border-bottom:1px solid #eee">' . htmlspecialchars(ltrim($k))
+               . '</td><td style="padding:6px 12px;border-bottom:1px solid #eee"><b>' . htmlspecialchars($v) . '</b></td></tr>';
+    }
+    $html = '<div style="font-family:Arial,sans-serif;max-width:560px">'
+          . '<h2 style="color:#8a1c1c;margin:0 0 4px">' . htmlspecialchars($trust) . '</h2>'
+          . '<p style="margin:0 0 14px;color:#444">Dhyanalingam Registration' . ($isTest ? ' <b style="color:#c60">(TEST)</b>' : '') . '</p>'
+          . '<table style="border-collapse:collapse;width:100%;font-size:14px">' . $rows . '</table></div>';
+
+    // 1) Notification to the Trust / admin (MAIL_TO)
+    $subject = ($isTest ? '[TEST] ' : '') . 'New registration - ' . $form['name']
+             . (!empty($result['paid']) ? ' - Rs. ' . number_format($result['amount'] / 100) . ' paid' : '');
+    $adminTo = mail_list(env('MAIL_TO'));
+    $err = smtp_send($adminTo, $subject, $text, $html, $form['email'], $files);
+    mail_log('admin', $adminTo, $err);
+    if ($err !== '') error_log('[mail admin] ' . $err);
+    $out['mail_sent'] = ($err === '');
+
+    // 2) Confirmation + receipt PDF to the customer (when MAIL_CUSTOMER is on and they gave an e-mail)
+    if (env_bool('MAIL_CUSTOMER', true) && $form['email'] !== '') {
+        // The customer's copy shows only the last 4 Aadhaar digits.
+        if ($form['aadhaar'] !== '') {
+            $masked = 'XXXX XXXX ' . substr($form['aadhaar'], -4);
+            $text = str_replace($form['aadhaar'], $masked, $text);
+            $html = str_replace($form['aadhaar'], $masked, $html);
+        }
+        $pdfNote = $files ? "Your receipt is attached as a PDF. / உங்கள் ரசீது PDF ஆக இணைக்கப்பட்டுள்ளது.\n\n" : '';
+        $cText = "வணக்கம் {$form['name']},\n\nசிவத்தொண்டில் தாங்கள் பங்களித்ததற்கு மனமார்ந்த நன்றி!\n"
+               . "Thank you. Your Dhyanalingam registration with $trust has been received.\n\n" . $pdfNote
+               . $text . "\n\nFor any help, reply to this mail.\n\nஓம் நமசிவாய\n- $trust";
+        $cHtml = '<div style="font-family:Arial,sans-serif;max-width:560px"><p>வணக்கம் ' . htmlspecialchars($form['name']) . ',</p>'
+               . '<p><b style="color:#8a1c1c">சிவத்தொண்டில் தாங்கள் பங்களித்ததற்கு மனமார்ந்த நன்றி!</b><br>'
+               . 'Thank you. Your Dhyanalingam registration with <b>' . htmlspecialchars($trust) . '</b> has been received.</p>'
+               . ($files ? '<p>📎 Your receipt is attached as a PDF. / உங்கள் ரசீது PDF ஆக இணைக்கப்பட்டுள்ளது.</p>' : '')
+               . $html . '<p style="color:#666">For any help, reply to this mail.</p><p style="color:#8a1c1c">ஓம் நமசிவாய</p></div>';
+        $cErr = smtp_send([$form['email']], ($isTest ? '[TEST] ' : '') . 'Receipt - Dhyanalingam registration - ' . $trust,
+                          $cText, $cHtml, '', $files);
+        mail_log('customer', [$form['email']], $cErr);
+        if ($cErr !== '') error_log('[mail customer] ' . $cErr);
+        $out['customer_mail_sent'] = ($cErr === '');
+    }
+    return $out;
 }

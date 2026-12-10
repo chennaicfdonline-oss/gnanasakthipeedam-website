@@ -10,12 +10,13 @@ if (env('RAZORPAY_KEY_ID') === '' || env('RAZORPAY_KEY_SECRET') === '') {
     json_out(['error' => 'Payment is not configured on the server (.env).'], 500);
 }
 
-$amount = amount_paise();
+$price  = price_for($form['count']);   // Lingams x price (+ GST if set), computed on the server
+$amount = $price['total'];
 $order = rzp_request('POST', '/orders', [
     'amount'   => $amount,
     'currency' => 'INR',
     'receipt'  => 'gsp_' . date('YmdHis') . '_' . bin2hex(random_bytes(3)),
-    'notes'    => ['name' => $form['name'], 'phone' => $form['phone']],
+    'notes'    => ['name' => $form['name'], 'phone' => $form['phone'], 'lingams' => (string) $form['count']],
 ]);
 
 if (($order['_http'] ?? 0) !== 200 || empty($order['id'])) {
@@ -26,6 +27,7 @@ if (($order['_http'] ?? 0) !== 200 || empty($order['id'])) {
 json_out([
     'order_id' => $order['id'],
     'amount'   => $amount,
+    'count'    => $form['count'],
     'currency' => 'INR',
     'key_id'   => env('RAZORPAY_KEY_ID'),
     'name'     => env('TRUST_NAME', 'Gnana Sakthi Peedam'),

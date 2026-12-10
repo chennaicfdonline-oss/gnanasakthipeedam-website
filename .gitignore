@@ -15,3 +15,6 @@ desktop.ini
 *.zip
 *.log
 .mail.log
+
+# Receipt numbering store (personal details until mailed)
+.receipts.json
