@@ -3,3 +3,12 @@
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
+
+# Home page: https://gnanasakthipeedam.in/ shows frontend/index2.html (the URL stays "/")
+DirectoryIndex index.php index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ frontend/index2.html [L]
+  # the page asks for assets/... relative to "/", so serve them from frontend/assets/
+  RewriteRule ^assets/(.*)$ frontend/assets/$1 [L]
+</IfModule>
